@@ -6,7 +6,7 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 
-// A "⋮" button that opens a menu of actions. Used on CrateCard and Record.
+// A "⋮" button that opens a menu of actions. Used on ListCard and Record.
 // Renders nothing if there are no items, so cards without actions show no button.
 //
 // ariaLabel: name for the ⋮ button, e.g. "Options for Abbey Road"

@@ -2,31 +2,40 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
-import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import OptionsMenu from "./OptionsMenu.jsx";
 
-// One crate in the list: title top-left, optional record count bottom-right.
-// `count` is optional - nothing is shown until someone passes it in.
-// onDelete: optional, adds a "⋮" menu with "Delete crate" (the parent asks for confirmation)
-export default function CrateCard({ title, count, onClick, onDelete }) {
-  const menuItems = [];
-  if (onDelete)
-    menuItems.push({
-      icon: <DeleteRoundedIcon />,
-      label: "Delete crate",
-      color: "error",
-      onClick: onDelete,
-    });
+// Size and title style per variant:
+// tile:  big tappable tile, e.g. "My collection" / "Want list" (two side by side)
+// crate: one crate in the crate list
+const VARIANTS = {
+  tile: { size: { height: 120 }, titleVariant: "h3" },
+  crate: { size: { minHeight: 88 }, titleVariant: "subtitle1" },
+};
+
+// A tappable card for a list: title top-left, optional record count bottom-right.
+// count: optional, nothing is shown until someone passes it in
+// menuItems: optional, adds a "⋮" menu (see OptionsMenu for the item shape)
+// sx: extra styles for the Card, e.g. { flex: 1 } to share a row
+export default function ListCard({
+  variant = "crate",
+  title,
+  count,
+  menuItems,
+  onClick,
+  sx,
+}) {
+  const { size, titleVariant } = VARIANTS[variant];
+  const hasMenu = Boolean(menuItems?.length);
 
   return (
     // position: relative, so the ⋮ button can sit in the top-right corner.
     // It is NOT inside CardActionArea: that is already a <button>, and a button
-    // inside a button is invalid (and tapping ⋮ would also open the crate).
-    <Card sx={{ position: "relative" }}>
+    // inside a button is invalid (and tapping ⋮ would also open the list).
+    <Card sx={{ position: "relative", ...sx }}>
       <CardActionArea
         onClick={onClick}
         sx={{
-          minHeight: 88,
+          ...size,
           p: 2,
           display: "flex",
           flexDirection: "column",
@@ -35,7 +44,7 @@ export default function CrateCard({ title, count, onClick, onDelete }) {
         }}
       >
         {/* right padding keeps long titles clear of the ⋮ button */}
-        <Typography variant="subtitle1" sx={{ pr: menuItems.length ? 5 : 0 }}>
+        <Typography variant={titleVariant} sx={{ pr: hasMenu ? 5 : 0 }}>
           {title}
         </Typography>
         {count !== undefined && (
@@ -57,7 +66,7 @@ export default function CrateCard({ title, count, onClick, onDelete }) {
       </CardActionArea>
 
       <OptionsMenu
-        ariaLabel={`Options for crate ${title}`}
+        ariaLabel={`Options for ${title}`}
         items={menuItems}
         sx={{ position: "absolute", top: 4, right: 4 }}
       />
