@@ -58,6 +58,36 @@ export const getCollection = () => getDefaultList("collection");
 // Get the logged in user's wantList (each user has exactly one)
 export const getWantList = () => getDefaultList("wantList");
 
+// Get the list_ids of the logged in user's collection and wantList.
+// They are stored on the user at sign up, and Parse keeps the current user in
+// localStorage, so this needs no query. (Use getCollection / getWantList when
+// the list object itself is needed, e.g. for newRecord.)
+export const getDefaultListIds = async () => {
+  const user = Parse.User.current();
+  if (!user) throw new Error("Must be logged in to read record lists");
+
+  // ---- TEMPORARY FALLBACK: delete this block after Database cleanup ----
+  // Users created before collection_list_id / wantlist_list_id were stored on
+  // the user don't have them yet: look the lists up once and save the ids on
+  // the user (save() also updates the localStorage copy).
+  // (After deleting it, this function no longer needs to be async.)
+  if (!user.get("collection_list_id") || !user.get("wantlist_list_id")) {
+    const [collection, wantList] = await Promise.all([
+      getCollection(),
+      getWantList(),
+    ]);
+    user.set("collection_list_id", collection.get("list_id"));
+    user.set("wantlist_list_id", wantList.get("list_id"));
+    await user.save();
+  }
+  // ---- END TEMPORARY FALLBACK ----
+
+  return {
+    collectionId: user.get("collection_list_id"),
+    wantListId: user.get("wantlist_list_id"),
+  };
+};
+
 // Shared lookup for getCollection / getWantList, not exported
 const getDefaultList = async (type) => {
   const user = Parse.User.current();

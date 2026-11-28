@@ -5,8 +5,7 @@ import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrates,
-  getCollection,
-  getWantList,
+  getDefaultListIds,
   countRecordsInList,
   deleteCrate,
 } from "../services/recordListServices.js";
@@ -33,15 +32,14 @@ function HomePage() {
     getCrates()
       .then(async (result) => {
         setCrates(result); // show the crates right away, counts follow
-        const [collection, wantList] = await Promise.all([
-          getCollection(),
-          getWantList(),
-        ]);
+        const { collectionId, wantListId } = await getDefaultListIds();
         const [collectionCount, wantlistCount, ...crateCounts] =
           await Promise.all(
-            [collection, wantList, ...result].map((list) =>
-              countRecordsInList(list.get("list_id")),
-            ),
+            [
+              collectionId,
+              wantListId,
+              ...result.map((crate) => crate.get("list_id")),
+            ].map(countRecordsInList),
           );
         setCounts({
           collection: collectionCount,

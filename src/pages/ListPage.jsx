@@ -7,8 +7,7 @@ import BackButton from "../components/BackButton.jsx";
 import { useToast } from "../hooks/useToast.js";
 import AddToCrateDialog from "./AddToCrateDialog.jsx";
 import {
-  getCollection,
-  getWantList,
+  getDefaultListIds,
   moveToRecordList,
   deleteRecordFromLists,
 } from "../services/recordListServices.js";
@@ -24,31 +23,25 @@ const titles = {
 // both: records can be deleted from all lists
 export default function ListPage({ kind }) {
   const showToast = useToast();
-  // both lists are loaded, because moving a record needs both list ids
-  const [collection, setCollection] = useState(null);
-  const [wantList, setWantList] = useState(null);
+  // both list ids are loaded, because moving a record needs both
+  // ({ collectionId, wantListId }, null until loaded)
+  const [listIds, setListIds] = useState(null);
   const [listError, setListError] = useState(null);
   const [recordForCrate, setRecordForCrate] = useState(null); // record id while AddToCrateDialog is open
 
   useEffect(() => {
-    Promise.all([getCollection(), getWantList()])
-      .then(([c, w]) => {
-        setCollection(c);
-        setWantList(w);
-      })
+    getDefaultListIds()
+      .then(setListIds)
       .catch((err) => setListError(err.message));
   }, []);
 
-  const currentList = kind === "wantlist" ? wantList : collection;
+  const currentListId =
+    kind === "wantlist" ? listIds?.wantListId : listIds?.collectionId;
 
   // move a record from the wantList to the collection
   // (RecordList removes it from the screen once this resolves)
   async function handleAddToCollection(id, record) {
-    await moveToRecordList(
-      id,
-      wantList.get("list_id"),
-      collection.get("list_id"),
-    );
+    await moveToRecordList(id, listIds.wantListId, listIds.collectionId);
     showToast(`Moved "${record.albumtitle}" to your collection`);
   }
 
@@ -70,11 +63,11 @@ export default function ListPage({ kind }) {
       <BackButton />
       {listError ? (
         <Alert severity="error">Could not load list: {listError}</Alert>
-      ) : !currentList ? (
+      ) : !currentListId ? (
         <Typography color="text.secondary">Loading records...</Typography>
       ) : (
         <RecordList
-          listId={currentList.get("list_id")}
+          listId={currentListId}
           onAddToCollection={
             kind === "wantlist" ? handleAddToCollection : undefined
           }
