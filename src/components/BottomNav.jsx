@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import Box from "@mui/material/Box";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import AlbumRoundedIcon from "@mui/icons-material/AlbumRounded";
@@ -14,31 +15,36 @@ export default function BottomNav() {
     : "/";
 
   return (
-    <BottomNavigation
+    // Full-width fixed wrapper with the "mui-fixed" class: while a menu or dialog is open,
+    // MUI hides the page scrollbar and adds the same width as padding-right here,
+    // so the centred nav inside stays in place instead of jumping sideways.
+    <Box
+      className="mui-fixed"
       sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
-      value={tab}
     >
-      <BottomNavigationAction
-        label="Home"
-        value="/"
-        icon={<AlbumRoundedIcon />}
-        component={Link}
-        to="/"
-      />
-      <BottomNavigationAction
-        label="Add"
-        value="/add"
-        icon={<AddRoundedIcon sx={{ color: "secondary.main" }} />}
-        component={Link}
-        to="/add"
-      />
-      <BottomNavigationAction
-        label="Profile"
-        value="/profile"
-        icon={<PersonRoundedIcon />}
-        component={Link}
-        to="/profile"
-      />
-    </BottomNavigation>
+      <BottomNavigation value={tab}>
+        <BottomNavigationAction
+          label="Home"
+          value="/"
+          icon={<AlbumRoundedIcon />}
+          component={Link}
+          to="/"
+        />
+        <BottomNavigationAction
+          label="Add"
+          value="/add"
+          icon={<AddRoundedIcon sx={{ color: "secondary.main" }} />}
+          component={Link}
+          to="/add"
+        />
+        <BottomNavigationAction
+          label="Profile"
+          value="/profile"
+          icon={<PersonRoundedIcon />}
+          component={Link}
+          to="/profile"
+        />
+      </BottomNavigation>
+    </Box>
   );
 }

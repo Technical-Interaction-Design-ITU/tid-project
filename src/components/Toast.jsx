@@ -28,6 +28,7 @@ export default function Toast({
 
   return (
     <Snackbar
+      className="mui-fixed" // this is to avoid 'jump' when a menu opens (and scrollbar is hidden)
       open={open}
       onClose={handleClose}
       autoHideDuration={3000}
