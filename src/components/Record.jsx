@@ -5,13 +5,44 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import RemoveCircleOutlineRoundedIcon from "@mui/icons-material/RemoveCircleOutlineRounded";
-import LabeledIconButton from "./LabeledIconButton.jsx";
+import OptionsMenu from "./OptionsMenu.jsx";
 
 const COVER = 88; // px
 
+// All actions are optional and shown as items in a "⋮" menu (no actions = no menu, e.g. AddRecordPage preview).
+// onAddToCollection: Wantlist view, moves the record to the collection
+// onAddToCrate: Collection view, opens AddToCrateDialog
 // onDelete: Wantlist / Collection view, deletes from all the user's lists (asks first)
 // onRemove: Crate view, removes from this crate only
 function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove }) {
+  const menuItems = [];
+  if (onAddToCollection)
+    menuItems.push({
+      icon: <AddRoundedIcon />,
+      label: "Add to collection",
+      onClick: () => onAddToCollection(record.id),
+    });
+  if (onAddToCrate)
+    menuItems.push({
+      icon: <PlaylistAddRoundedIcon />,
+      label: "Add to crate",
+      onClick: () => onAddToCrate(record.id),
+    });
+  if (onDelete)
+    menuItems.push({
+      icon: <DeleteRoundedIcon />,
+      label: "Delete",
+      color: "error",
+      onClick: () => onDelete(record.id),
+    });
+  if (onRemove)
+    menuItems.push({
+      icon: <RemoveCircleOutlineRoundedIcon />,
+      label: "Remove",
+      color: "error",
+      onClick: () => onRemove(record.id),
+    });
+
   // Try cover first (Parse.File), fall back to cover_url (Discogs URL)
   let coverUrl = null;
 
@@ -28,6 +59,7 @@ function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove })
     <Box
       component="li"
       sx={{
+        position: "relative", // so the ⋮ button can sit in the top-right corner
         display: "flex",
         alignItems: "center",
         gap: 2,
@@ -74,7 +106,8 @@ function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove })
         </Box>
       )}
 
-      <Box sx={{ minWidth: 0, flex: 1 }}>
+      {/* right padding keeps long titles clear of the ⋮ button */}
+      <Box sx={{ minWidth: 0, flex: 1, pr: menuItems.length ? 4 : 0 }}>
         <Typography variant="subtitle1" noWrap>
           {record.albumtitle}
         </Typography>
@@ -84,47 +117,11 @@ function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove })
         </Typography>
       </Box>
 
-      {/* Action buttons, grouped closer together than the rest of the row */}
-      <Box sx={{ display: "flex", gap: 0.5, flexShrink: 0 }}>
-        {/* "add to collection" (handleAddToCollection), only shown in Wantlist view */}
-        {onAddToCollection && (
-          <LabeledIconButton
-            icon={<AddRoundedIcon />}
-            label="Add to collection"
-            ariaLabel={`Add to collection: ${record.albumtitle}`}
-            onClick={() => onAddToCollection(record.id)}
-          />
-        )}
-        {/* "add to crate" (opens AddToCrateDialog), only shown in Collection view */}
-        {onAddToCrate && (
-          <LabeledIconButton
-            icon={<PlaylistAddRoundedIcon />}
-            label="Add to crate"
-            ariaLabel={`Add to crate: ${record.albumtitle}`}
-            onClick={() => onAddToCrate(record.id)}
-          />
-        )}
-        {/* "delete" (asks first, in a ConfirmDialog), shown in Wantlist and Collection view */}
-        {onDelete && (
-          <LabeledIconButton
-            icon={<DeleteRoundedIcon />}
-            label="Delete"
-            color="error"
-            ariaLabel={`Delete: ${record.albumtitle}`}
-            onClick={() => onDelete(record.id)}
-          />
-        )}
-        {/* "remove" (from this crate only), shown in Crate view */}
-        {onRemove && (
-          <LabeledIconButton
-            icon={<RemoveCircleOutlineRoundedIcon />}
-            label="Remove"
-            color="error"
-            ariaLabel={`Remove: ${record.albumtitle}`}
-            onClick={() => onRemove(record.id)}
-          />
-        )}
-      </Box>
+      <OptionsMenu
+        ariaLabel={`Options for ${record.albumtitle}`}
+        items={menuItems}
+        sx={{ position: "absolute", top: 4, right: 4 }}
+      />
     </Box>
   );
 }
