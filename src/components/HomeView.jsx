@@ -19,13 +19,13 @@ export default function HomeView({
     <Stack spacing={2}>
       <Stack direction="row" spacing={2}>
         <ListCard
-          variant="tile"
+          variant="defaultLists"
           title="My collection"
           onClick={onOpenCollection}
           sx={{ flex: 1 }}
         />
         <ListCard
-          variant="tile"
+          variant="defaultLists"
           title="Want list"
           onClick={onOpenWantlist}
           sx={{ flex: 1 }}

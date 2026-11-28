@@ -1,7 +1,7 @@
 // Default props and style overrides for MUI components (buttons, fields, cards, nav).
 // Applies to every instance in the app. Page-specific layout does NOT belong here.
 
-// Shared look of <ListCard> (Card variants "tile" and "crate"); only the size differs.
+// Shared look of <ListCard> (Card variants "defaultLists" and "crate"); only the size differs.
 // The title sits at the top, the optional record count (.ListCard-count) at the bottom-right.
 const listCard = (theme, size) => ({
   "& .MuiCardActionArea-root": {
@@ -95,9 +95,9 @@ export default {
       }),
     },
     variants: [
-      // <ListCard variant="tile">: big tile, e.g. "My collection" / "Want list".
+      // <ListCard variant="defaultLists">: big card for "My collection" / "Want list".
       {
-        props: { variant: "tile" },
+        props: { variant: "defaultLists" },
         style: ({ theme }) => listCard(theme, { height: 120 }),
       },
       // <ListCard variant="crate">: one crate in the crate list.

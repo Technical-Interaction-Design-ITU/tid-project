@@ -5,10 +5,10 @@ import Typography from "@mui/material/Typography";
 import OptionsMenu from "./OptionsMenu.jsx";
 
 // Text style of the title per variant (sizes and layout: theme/components.js, MuiCard variants):
-// tile:  big tappable tile, e.g. "My collection" / "Want list" (two side by side)
+// defaultLists: "My collection" / "Want list" (side by side)
 // crate: one crate in the crate list
 const TITLE_VARIANT = {
-  tile: "h3", // used by collection and WantList card
+  defaultLists: "h3", // used by collection and WantList card
   crate: "subtitle1", // used on crate card
 };
 
@@ -27,9 +27,6 @@ export default function ListCard({
   const hasMenu = Boolean(menuItems?.length);
 
   return (
-    // position: relative, so the ⋮ button can sit in the top-right corner.
-    // It is NOT inside CardActionArea: that is already a <button>, and a button
-    // inside a button is invalid (and tapping ⋮ would also open the list).
     <Card variant={variant} sx={{ position: "relative", ...sx }}>
       <CardActionArea onClick={onClick}>
         {/* right padding keeps long titles clear of the ⋮ button */}
