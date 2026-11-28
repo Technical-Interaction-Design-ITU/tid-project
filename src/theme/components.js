@@ -1,5 +1,28 @@
 // Default props and style overrides for MUI components (buttons, fields, cards, nav).
 // Applies to every instance in the app. Page-specific layout does NOT belong here.
+
+// Shared look of <ListCard> (Card variants "tile" and "crate"); only the size differs.
+// The title sits at the top, the optional record count (.ListCard-count) at the bottom-right.
+const listCard = (theme, size) => ({
+  "& .MuiCardActionArea-root": {
+    ...size,
+    padding: theme.spacing(2),
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "stretch",
+    justifyContent: "space-between",
+  },
+  "& .ListCard-count": {
+    alignSelf: "flex-end",
+    width: 32,
+    height: 32,
+    borderRadius: "50%",
+    border: `1px solid ${theme.palette.text.secondary}`,
+    display: "grid",
+    placeItems: "center",
+  },
+});
+
 export default {
   // No ripple, and a clear outline when you tab to something (not colour-only).
   MuiButtonBase: {
@@ -69,6 +92,53 @@ export default {
     styleOverrides: {
       root: ({ theme }) => ({
         border: `1px solid ${theme.palette.divider}`,
+      }),
+    },
+    variants: [
+      // <ListCard variant="tile">: big tile, e.g. "My collection" / "Want list".
+      {
+        props: { variant: "tile" },
+        style: ({ theme }) => listCard(theme, { height: 120 }),
+      },
+      // <ListCard variant="crate">: one crate in the crate list.
+      {
+        props: { variant: "crate" },
+        style: ({ theme }) => listCard(theme, { minHeight: 88 }),
+      },
+      // <RecordCard>: one record row, cover on the left, title and artist next to it.
+      {
+        props: { variant: "record" },
+        style: ({ theme }) => ({
+          display: "flex",
+          alignItems: "center",
+          gap: theme.spacing(2),
+          padding: theme.spacing(1.5),
+          // the cover image, or the placeholder when there is none
+          "& .RecordCard-cover": {
+            width: 88,
+            height: 88,
+            flexShrink: 0,
+            objectFit: "cover",
+            borderRadius: theme.shape.borderRadius / 2,
+          },
+          "& .RecordCard-placeholder": {
+            display: "grid",
+            placeItems: "center",
+            backgroundColor: theme.palette.background.default,
+            color: theme.palette.text.secondary,
+          },
+        }),
+      },
+    ],
+  },
+
+  // Menu items (e.g. the ⋮ menu): at least 44px tall (touch targets).
+  // MUI drops the min height to "auto" from the sm breakpoint, so set it there too.
+  MuiMenuItem: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        minHeight: 44,
+        [theme.breakpoints.up("sm")]: { minHeight: 44 },
       }),
     },
   },

@@ -4,12 +4,12 @@ import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
 import OptionsMenu from "./OptionsMenu.jsx";
 
-// Size and title style per variant:
+// Text style of the title per variant (sizes and layout: theme/components.js, MuiCard variants):
 // tile:  big tappable tile, e.g. "My collection" / "Want list" (two side by side)
 // crate: one crate in the crate list
-const VARIANTS = {
-  tile: { size: { height: 120 }, titleVariant: "h3" },
-  crate: { size: { minHeight: 88 }, titleVariant: "subtitle1" },
+const TITLE_VARIANT = {
+  tile: "h3", // used by collection and WantList card
+  crate: "subtitle1", // used on crate card
 };
 
 // A tappable card for a list: title top-left, optional record count bottom-right.
@@ -24,42 +24,23 @@ export default function ListCard({
   onClick,
   sx,
 }) {
-  const { size, titleVariant } = VARIANTS[variant];
   const hasMenu = Boolean(menuItems?.length);
 
   return (
     // position: relative, so the ⋮ button can sit in the top-right corner.
     // It is NOT inside CardActionArea: that is already a <button>, and a button
     // inside a button is invalid (and tapping ⋮ would also open the list).
-    <Card sx={{ position: "relative", ...sx }}>
-      <CardActionArea
-        onClick={onClick}
-        sx={{
-          ...size,
-          p: 2,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "stretch",
-          justifyContent: "space-between",
-        }}
-      >
+    <Card variant={variant} sx={{ position: "relative", ...sx }}>
+      <CardActionArea onClick={onClick}>
         {/* right padding keeps long titles clear of the ⋮ button */}
-        <Typography variant={titleVariant} sx={{ pr: hasMenu ? 5 : 0 }}>
+        <Typography
+          variant={TITLE_VARIANT[variant]}
+          sx={{ pr: hasMenu ? 5 : 0 }}
+        >
           {title}
         </Typography>
         {count !== undefined && (
-          <Box
-            sx={{
-              alignSelf: "flex-end",
-              width: 32,
-              height: 32,
-              borderRadius: "50%",
-              border: 1,
-              borderColor: "text.secondary",
-              display: "grid",
-              placeItems: "center",
-            }}
-          >
+          <Box className="ListCard-count">
             <Typography variant="caption">{count}</Typography>
           </Box>
         )}

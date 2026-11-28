@@ -42,10 +42,7 @@ export default function OptionsMenu({ ariaLabel, items, sx }) {
               setAnchor(null);
               item.onClick();
             }}
-            sx={{
-              minHeight: 44,
-              ...(item.color && { color: `${item.color}.main` }),
-            }}
+            sx={item.color && { color: `${item.color}.main` }}
           >
             <ListItemIcon sx={{ color: "inherit" }}>{item.icon}</ListItemIcon>
             <ListItemText>{item.label}</ListItemText>

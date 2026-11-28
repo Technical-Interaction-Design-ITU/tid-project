@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
 import Typography from "@mui/material/Typography";
 import AlbumRoundedIcon from "@mui/icons-material/AlbumRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
@@ -7,8 +8,7 @@ import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import RemoveCircleOutlineRoundedIcon from "@mui/icons-material/RemoveCircleOutlineRounded";
 import OptionsMenu from "./OptionsMenu.jsx";
 
-const COVER = 88; // px
-
+// Look of the card, cover and placeholder: theme/components.js (MuiCard variant "record").
 // All actions are optional and shown as items in a "⋮" menu (no actions = no menu, e.g. AddRecordPage preview).
 // onAddToCollection: Wantlist view, moves the record to the collection
 // onAddToCrate: Collection view, opens AddToCrateDialog
@@ -56,51 +56,23 @@ function RecordCard({ record, onAddToCollection, onAddToCrate, onDelete, onRemov
   }
 
   return (
-    <Box
-      component="li"
-      sx={{
-        position: "relative", // so the ⋮ button can sit in the top-right corner
-        display: "flex",
-        alignItems: "center",
-        gap: 2,
-        p: 1.5,
-        bgcolor: "background.paper",
-        borderRadius: 1,
-        border: 1,
-        borderColor: "divider",
-      }}
-    >
+    // position: relative, so the ⋮ button can sit in the top-right corner
+    <Card component="li" variant="record" sx={{ position: "relative" }}>
       {coverUrl ? (
         <Box
           component="img"
+          className="RecordCard-cover"
           src={coverUrl}
           alt={`${record.albumtitle} by ${record.artist}`}
           onError={(e) => {
             console.error("Failed to load cover image:", coverUrl);
             e.target.style.display = "none";
           }}
-          sx={{
-            width: COVER,
-            height: COVER,
-            flexShrink: 0,
-            objectFit: "cover",
-            borderRadius: 0.5,
-          }}
         />
       ) : (
         <Box
           aria-hidden="true"
-          sx={{
-            width: COVER,
-            height: COVER,
-            flexShrink: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            bgcolor: "background.default",
-            borderRadius: 0.5,
-            color: "text.secondary",
-          }}
+          className="RecordCard-cover RecordCard-placeholder"
         >
           <AlbumRoundedIcon />
         </Box>
@@ -122,7 +94,7 @@ function RecordCard({ record, onAddToCollection, onAddToCrate, onDelete, onRemov
         items={menuItems}
         sx={{ position: "absolute", top: 4, right: 4 }}
       />
-    </Box>
+    </Card>
   );
 }
 
