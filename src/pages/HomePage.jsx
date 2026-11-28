@@ -5,6 +5,8 @@ import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrates,
+  getCollection,
+  getWantList,
   countRecordsInList,
   deleteCrate,
 } from "../services/recordListServices.js";
@@ -17,15 +19,38 @@ function HomePage() {
   const navigate = useNavigate();
   const showToast = useToast();
   const [crates, setCrates] = useState([]);
+  // record count per list: { collection, wantlist, crates: { [crate.id]: count } }.
+  // Empty until loaded; the cards show no count badge until then.
+  const [counts, setCounts] = useState({});
   // crate for the delete ConfirmDialog. Kept after closing, so the title
   // doesn't flash "undefined" during the fade-out; crateDeleteOpen opens/closes it.
   const [crateToDelete, setCrateToDelete] = useState(null);
   const [crateDeleteOpen, setCrateDeleteOpen] = useState(false);
 
-  // load the user's crates (runs again each time we come back to this page)
+  // load the user's crates, then the record counts of all lists
+  // (runs again each time we come back to this page)
   useEffect(() => {
     getCrates()
-      .then(setCrates)
+      .then(async (result) => {
+        setCrates(result); // show the crates right away, counts follow
+        const [collection, wantList] = await Promise.all([
+          getCollection(),
+          getWantList(),
+        ]);
+        const [collectionCount, wantlistCount, ...crateCounts] =
+          await Promise.all(
+            [collection, wantList, ...result].map((list) =>
+              countRecordsInList(list.get("list_id")),
+            ),
+          );
+        setCounts({
+          collection: collectionCount,
+          wantlist: wantlistCount,
+          crates: Object.fromEntries(
+            result.map((crate, i) => [crate.id, crateCounts[i]]),
+          ),
+        });
+      })
       .catch((err) => console.error(err));
   }, []);
 
@@ -56,6 +81,7 @@ function HomePage() {
       <Typography variant="h1">Home</Typography>
       <HomeView
         crates={crates}
+        counts={counts}
         onOpenCollection={() => navigate("/collection")}
         onOpenWantlist={() => navigate("/wantlist")}
         onOpenCrate={(crate) => navigate(`/crates/${crate.get("list_id")}`)}

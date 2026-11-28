@@ -7,8 +7,10 @@ import ListCard from "./ListCard.jsx";
 
 // The overview shown on the collection page: two list tiles, then the user's crates.
 // All data and handlers come in as props - this component only draws.
+// counts: { collection, wantlist, crates; missing counts show no badge
 export default function HomeView({
   crates,
+  counts = {},
   onOpenCollection,
   onOpenWantlist,
   onOpenCrate,
@@ -21,12 +23,14 @@ export default function HomeView({
         <ListCard
           variant="defaultLists"
           title="My collection"
+          count={counts.collection}
           onClick={onOpenCollection}
           sx={{ flex: 1 }}
         />
         <ListCard
           variant="defaultLists"
           title="Want list"
+          count={counts.wantlist}
           onClick={onOpenWantlist}
           sx={{ flex: 1 }}
         />
@@ -49,6 +53,7 @@ export default function HomeView({
           key={crate.id}
           variant="crate"
           title={crate.get("list_name")}
+          count={counts.crates?.[crate.id]}
           onClick={() => onOpenCrate(crate)}
           menuItems={[
             {

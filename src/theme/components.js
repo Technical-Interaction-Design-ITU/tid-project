@@ -1,9 +1,11 @@
 // Default props and style overrides for MUI components (buttons, fields, cards, nav).
 // Applies to every instance in the app. Page-specific layout does NOT belong here.
 
-// Shared look of <ListCard> (Card variants "defaultLists" and "crate"); only the size differs.
-// The title sits at the top, the optional record count (.ListCard-count) at the bottom-right.
-const listCard = (theme, size) => ({
+// Shared look of <ListCard> (Card variants "defaultLists" and "crate").
+// The title sits at the top, the optional <RecordCount> at the bottom.
+// size: height of the card; countPosition: "bottom-left" or "bottom-right"
+const COUNT_ALIGN = { "bottom-left": "flex-start", "bottom-right": "flex-end" };
+const listCard = (theme, size, countPosition) => ({
   "& .MuiCardActionArea-root": {
     ...size,
     padding: theme.spacing(2),
@@ -12,18 +14,24 @@ const listCard = (theme, size) => ({
     alignItems: "stretch",
     justifyContent: "space-between",
   },
-  "& .ListCard-count": {
-    alignSelf: "flex-end",
-    width: 32,
-    height: 32,
-    borderRadius: "50%",
-    border: `1px solid ${theme.palette.text.secondary}`,
-    display: "grid",
-    placeItems: "center",
-  },
+  "& .RecordCount": { alignSelf: COUNT_ALIGN[countPosition] },
 });
 
 export default {
+  // Global styles for our own small components that have no MUI component to override.
+  MuiCssBaseline: {
+    styleOverrides: (theme) => ({
+      // <RecordCount>: record icon with the number next to it.
+      ".RecordCount": {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: theme.spacing(0.5),
+        color: theme.palette.text.secondary,
+        "& svg": { fontSize: 20 },
+      },
+    }),
+  },
+
   // No ripple, and a clear outline when you tab to something (not colour-only).
   MuiButtonBase: {
     defaultProps: { disableRipple: true },
@@ -98,12 +106,12 @@ export default {
       // <ListCard variant="defaultLists">: big card for "My collection" / "Want list".
       {
         props: { variant: "defaultLists" },
-        style: ({ theme }) => listCard(theme, { height: 120 }),
+        style: ({ theme }) => listCard(theme, { height: 120 }, "bottom-right"),
       },
       // <ListCard variant="crate">: one crate in the crate list.
       {
         props: { variant: "crate" },
-        style: ({ theme }) => listCard(theme, { minHeight: 88 }),
+        style: ({ theme }) => listCard(theme, { minHeight: 88 }, "bottom-left"),
       },
       // <RecordCard>: one record row, cover on the left, title and artist next to it.
       {

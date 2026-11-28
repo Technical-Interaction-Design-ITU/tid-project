@@ -1,8 +1,8 @@
-import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
 import OptionsMenu from "./OptionsMenu.jsx";
+import RecordCount from "./RecordCount.jsx";
 
 // Text style of the title per variant (sizes and layout: theme/components.js, MuiCard variants):
 // defaultLists: "My collection" / "Want list" (side by side)
@@ -36,11 +36,7 @@ export default function ListCard({
         >
           {title}
         </Typography>
-        {count !== undefined && (
-          <Box className="ListCard-count">
-            <Typography variant="caption">{count}</Typography>
-          </Box>
-        )}
+        {count !== undefined && <RecordCount count={count} />}
       </CardActionArea>
 
       <OptionsMenu
