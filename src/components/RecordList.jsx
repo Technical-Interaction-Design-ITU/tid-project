@@ -3,14 +3,14 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
-import Record from "./Record.jsx";
+import RecordCard from "./RecordCard.jsx";
 import ConfirmDialog from "./ConfirmDialog.jsx";
 import {
   getRecordsInList,
   getCratesForRecord,
 } from "../services/recordListServices.js";
 
-// Turn a Parse Record object into the shape the Record component expects
+// Turn a Parse Record object into the shape the RecordCard component expects
 function toRecordProps(record) {
   return {
     id: record.id,
@@ -129,7 +129,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
         }}
       >
         {records.map((elem) => (
-          <Record
+          <RecordCard
             key={elem.id}
             record={elem}
             onAddToCollection={

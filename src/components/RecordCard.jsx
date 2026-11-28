@@ -14,7 +14,7 @@ const COVER = 88; // px
 // onAddToCrate: Collection view, opens AddToCrateDialog
 // onDelete: Wantlist / Collection view, deletes from all the user's lists (asks first)
 // onRemove: Crate view, removes from this crate only
-function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove }) {
+function RecordCard({ record, onAddToCollection, onAddToCrate, onDelete, onRemove }) {
   const menuItems = [];
   if (onAddToCollection)
     menuItems.push({
@@ -126,4 +126,4 @@ function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove })
   );
 }
 
-export default Record;
+export default RecordCard;

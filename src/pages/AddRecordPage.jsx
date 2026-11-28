@@ -12,7 +12,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import SearchBox from "../components/SearchBox.jsx";
-import Record from "../components/Record.jsx";
+import RecordCard from "../components/RecordCard.jsx";
 import { useToast } from "../hooks/useToast.js";
 import { newRecord } from "../services/recordServices.js";
 import { getCollection, getWantList } from "../services/recordListServices.js";
@@ -85,7 +85,7 @@ export default function AddRecordPage() {
           <>
             <DialogContent>
               <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
-                <Record
+                <RecordCard
                   record={{
                     id: selected.id,
                     albumtitle: selected.title,
