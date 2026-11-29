@@ -15,7 +15,7 @@ export default createTheme(theme, {
           height: 64,
           justifyContent: "space-between",
           // Home and Profile line up with the page content: the content sits in an `md` Container
-          // (max 900px, centred, 24px gutters), so pad by the same amount; the bar itself stays full width.
+          // (max 600px, centred, 24px gutters), so pad by the same amount; the bar itself stays full width.
           paddingInline: `max(${theme.spacing(3)}, calc((100% - ${theme.breakpoints.values.md}px) / 2 + ${theme.spacing(3)}))`,
           backgroundColor: theme.palette.background.paper,
           borderTop: `1px solid ${theme.palette.divider}`,

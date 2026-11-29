@@ -14,7 +14,7 @@ import { currentUser, logOut } from "./services/authService.js";
 export default function App() {
   const [user, setUser] = useState(() => currentUser());
   // Desktop theme from the `md` breakpoint up. noSsr: read the screen size on the first render (no flash).
-  const isDesktop = useMediaQuery(theme.breakpoints.up("md"), { noSsr: true });
+  const isDesktop = useMediaQuery(theme.breakpoints.up("sm"), { noSsr: true });
 
   async function handleLogOut() {
     await logOut();
