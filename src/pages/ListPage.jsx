@@ -1,9 +1,9 @@
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
+import TopBar from "../components/TopBar.jsx";
 import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
 import RecordList from "../components/RecordList";
-import BackButton from "../components/BackButton.jsx";
 import { useToast } from "../hooks/useToast.js";
 import AddToCrateDialog from "./AddToCrateDialog.jsx";
 import {
@@ -58,31 +58,32 @@ export default function ListPage({ kind }) {
   }
 
   return (
-    <Stack spacing={2}>
-      <Typography variant="h1">{titles[kind]}</Typography>
-      <BackButton />
-      {listError ? (
-        <Alert severity="error">Could not load list: {listError}</Alert>
-      ) : !currentListId ? (
-        <Typography color="text.secondary">Loading records...</Typography>
-      ) : (
-        <RecordList
-          listId={currentListId}
-          onAddToCollection={
-            kind === "wantlist" ? handleAddToCollection : undefined
-          }
-          onAddToCrate={kind === "collection" ? setRecordForCrate : undefined}
-          onDelete={handleDelete}
+    <>
+      <TopBar title={titles[kind]} back />
+      <Stack spacing={2}>
+        {listError ? (
+          <Alert severity="error">Could not load list: {listError}</Alert>
+        ) : !currentListId ? (
+          <Typography color="text.secondary">Loading records...</Typography>
+        ) : (
+          <RecordList
+            listId={currentListId}
+            onAddToCollection={
+              kind === "wantlist" ? handleAddToCollection : undefined
+            }
+            onAddToCrate={kind === "collection" ? setRecordForCrate : undefined}
+            onDelete={handleDelete}
+          />
+        )}
+        <AddToCrateDialog
+          recordId={recordForCrate}
+          onClose={() => setRecordForCrate(null)}
+          onAdded={(crate) => {
+            showToast(`Added to "${crate.get("list_name")}"`);
+            setRecordForCrate(null);
+          }}
         />
-      )}
-      <AddToCrateDialog
-        recordId={recordForCrate}
-        onClose={() => setRecordForCrate(null)}
-        onAdded={(crate) => {
-          showToast(`Added to "${crate.get("list_name")}"`);
-          setRecordForCrate(null);
-        }}
-      />
-    </Stack>
+      </Stack>
+    </>
   );
 }

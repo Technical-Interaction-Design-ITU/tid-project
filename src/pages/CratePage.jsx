@@ -1,10 +1,9 @@
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import TopBar from "../components/TopBar.jsx";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import RecordList from "../components/RecordList";
-import BackButton from "../components/BackButton.jsx";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrate,
@@ -42,14 +41,15 @@ export default function CratePage() {
   }
 
   return (
-    <Stack spacing={2}>
-      <Typography variant="h1">{crate?.get("list_name") ?? "Crate"}</Typography>
-      <BackButton />
-      {error ? (
-        <Alert severity="error">Could not load crate: {error}</Alert>
-      ) : (
-        <RecordList listId={listId} onRemove={handleRemove} />
-      )}
-    </Stack>
+    <>
+      <TopBar title={crate?.get("list_name") ?? "Crate"} back />
+      <Stack spacing={2}>
+        {error ? (
+          <Alert severity="error">Could not load crate: {error}</Alert>
+        ) : (
+          <RecordList listId={listId} onRemove={handleRemove} />
+        )}
+      </Stack>
+    </>
   );
 }
