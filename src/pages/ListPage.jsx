@@ -2,10 +2,10 @@ import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
-import RecordList from "../components/RecordList";
-import BackButton from "../components/BackButton.jsx";
+import RecordList from "../components/records/RecordList.jsx";
+import BackButton from "../components/buttons/BackButton.jsx";
 import { useToast } from "../hooks/useToast.js";
-import AddToCrateDialog from "./AddToCrateDialog.jsx";
+import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
 import {
   getCollection,
   getWantList,

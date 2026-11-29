@@ -12,8 +12,8 @@ import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import AlbumRoundedIcon from "@mui/icons-material/AlbumRounded";
-import PrimaryButton from "./PrimaryButton.jsx";
-import Parse from "../services/parse.js";
+import PrimaryButton from "../buttons/PrimaryButton.jsx";
+import Parse from "../../services/parse.js";
 // Pure vibe code - for testing purposes
 // Album autocomplete. Calls onSelect(album) with a searchAlbums Cloud Function result ({ id, artist, title, year, thumb, cover, ... }).
 export default function SearchBox({ onSelect }) {

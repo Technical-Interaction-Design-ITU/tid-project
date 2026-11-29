@@ -3,7 +3,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import ListTile from "./ListTile.jsx";
-import CrateCard from "./CrateCard.jsx";
+import CrateCard from "../crates/CrateCard.jsx";
 
 // The overview shown on the collection page: two list tiles, then the user's crates.
 // All data and handlers come in as props - this component only draws.

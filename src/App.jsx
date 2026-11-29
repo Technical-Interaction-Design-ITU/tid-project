@@ -2,7 +2,7 @@ import { useState } from "react";
 import { BrowserRouter } from "react-router";
 import AppRoutes from "./routes.jsx";
 import Container from "@mui/material/Container";
-import BottomNav from "./components/BottomNav.jsx";
+import BottomNav from "./components/navigation/BottomNav.jsx";
 import ToastProvider from "./providers/ToastProvider.jsx";
 import { currentUser, logOut } from "./services/authService.js";
 

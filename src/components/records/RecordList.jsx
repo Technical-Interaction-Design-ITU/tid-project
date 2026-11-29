@@ -4,11 +4,11 @@ import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 import Record from "./Record.jsx";
-import ConfirmDialog from "./ConfirmDialog.jsx";
+import ConfirmDialog from "../dialogs/ConfirmDialog.jsx";
 import {
   getRecordsInList,
   getCratesForRecord,
-} from "../services/recordListServices.js";
+} from "../../services/recordListServices.js";
 
 // Turn a Parse Record object into the shape the Record component expects
 function toRecordProps(record) {

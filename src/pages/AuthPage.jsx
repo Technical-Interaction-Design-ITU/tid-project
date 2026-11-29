@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import Alert from "@mui/material/Alert";
-import PrimaryButton from "../components/PrimaryButton.jsx";
+import PrimaryButton from "../components/buttons/PrimaryButton.jsx";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";

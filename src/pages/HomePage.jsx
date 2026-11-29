@@ -1,7 +1,7 @@
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import HomeView from "../components/HomeView.jsx";
-import ConfirmDialog from "../components/ConfirmDialog.jsx";
+import HomeView from "../components/home/HomeView.jsx";
+import ConfirmDialog from "../components/dialogs/ConfirmDialog.jsx";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrates,
