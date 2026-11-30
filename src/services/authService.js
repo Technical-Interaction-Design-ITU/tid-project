@@ -1,6 +1,5 @@
 import Parse from "./parse.js";
 import { createDefaultRecordLists } from "./recordListServices.js";
-import { addTestRecords } from "./recordServices.js";
 
 // the user who is logged in, or null
 export function currentUser() {
@@ -25,9 +24,6 @@ export async function signUp(username, password, email) {
   user.set("collection_list_id", collection.get("list_id"));
   user.set("wantlist_list_id", wantList.get("list_id"));
   await user.save();
-
-  await addTestRecords(collection);
-
   return user;
 }
 

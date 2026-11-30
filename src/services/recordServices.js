@@ -1,6 +1,5 @@
 import Parse from "./parse.js";
 import { addToRecordList } from "./recordListServices.js";
-import { testRecords } from "../data/testRecords.js";
 
 const Record = Parse.Object.extend("Record");
 
@@ -43,12 +42,4 @@ export const newRecord = async (recordData, recordList) => {
     throw err;
   }
   return record;
-};
-
-// Add all test records to the given recordList
-// (newRecord only accepts a collection or wantList)
-export const addTestRecords = async (recordList) => {
-  return await Promise.all(
-    testRecords.map((recordData) => newRecord(recordData, recordList)),
-  );
 };
