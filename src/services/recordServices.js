@@ -5,7 +5,7 @@ import { testRecords } from "../data/testRecords.js";
 const Record = Parse.Object.extend("Record");
 
 // Create a new Record and link it to a recordList via Stored_in
-// recordData: { releaseCode, title, artistName, cover? }
+// recordData: { releaseCode, title, artistName, releaseYear?, cover? }
 // recordList can be collection or wantList
 // Note: cover URL will be automatically fetched and uploaded by beforeSave hook in cloud/main.js
 export const newRecord = async (recordData, recordList) => {
@@ -26,12 +26,12 @@ export const newRecord = async (recordData, recordList) => {
   record.set("release_code", String(recordData.releaseCode));
   record.set("title", recordData.title);
   record.set("artist_name", recordData.artistName);
+  record.set("release_year", recordData.releaseYear);
   record.setACL(acl);
   // Store cover URL - beforeSave hook will fetch and upload it as Parse.File
   if (recordData.cover) {
     record.set("cover_url", recordData.cover);
   }
-  record.set("release_year", recordData.releaseYear);
   await record.save();
 
   // add it to recordList

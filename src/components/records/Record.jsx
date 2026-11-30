@@ -9,10 +9,57 @@ import RecordCover from "./RecordCover.jsx";
 
 // onDelete: Wantlist / Collection view, deletes from all the user's lists (asks first)
 // onRemove: Crate view, removes from this crate only
-function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove }) {
+// component: the row's element, "li" inside a RecordList, e.g. "div" when shown on its own
+function Record({
+  record,
+  component = "li",
+  onAddToCollection,
+  onAddToCrate,
+  onDelete,
+  onRemove,
+}) {
+
+  const addToCollectionButton = onAddToCollection && (
+    <LabeledIconButton
+      icon={<AddRoundedIcon />}
+      label="Add to collection"
+      ariaLabel={`Add to collection: ${record.albumtitle}`}
+      onClick={() => onAddToCollection(record.id)}
+    />
+  );
+
+  const addToCrateButton = onAddToCrate && (
+    <LabeledIconButton
+      icon={<PlaylistAddRoundedIcon />}
+      label="Add to crate"
+      ariaLabel={`Add to crate: ${record.albumtitle}`}
+      onClick={() => onAddToCrate(record.id)}
+    />
+  );
+
+  const deleteButton = onDelete && (
+    <LabeledIconButton
+      icon={<DeleteRoundedIcon />}
+      label="Delete"
+      color="error"
+      ariaLabel={`Delete: ${record.albumtitle}`}
+      onClick={() => onDelete(record.id)}
+    />
+  );
+
+  const removeButton = onRemove && (
+    <LabeledIconButton
+      icon={<RemoveCircleOutlineRoundedIcon />}
+      label="Remove"
+      color="error"
+      ariaLabel={`Remove: ${record.albumtitle}`}
+      onClick={() => onRemove(record.id)}
+    />
+  );
+
   return (
     <Box
-      component="li"
+      component={component}
       sx={{
         display: "flex",
         alignItems: "center",
@@ -32,50 +79,16 @@ function Record({ record, onAddToCollection, onAddToCrate, onDelete, onRemove })
         </Typography>
         <Typography variant="body2" color="text.secondary" noWrap>
           {record.artist}
-          {record.year && ` · ${record.year}`}
+          {record.year ? ` · ${record.year}` : null}
         </Typography>
       </Box>
 
       {/* Action buttons, grouped closer together than the rest of the row */}
       <Box sx={{ display: "flex", gap: 0.5, flexShrink: 0 }}>
-        {/* "add to collection" (handleAddToCollection), only shown in Wantlist view */}
-        {onAddToCollection && (
-          <LabeledIconButton
-            icon={<AddRoundedIcon />}
-            label="Add to collection"
-            ariaLabel={`Add to collection: ${record.albumtitle}`}
-            onClick={() => onAddToCollection(record.id)}
-          />
-        )}
-        {/* "add to crate" (opens AddToCrateDialog), only shown in Collection view */}
-        {onAddToCrate && (
-          <LabeledIconButton
-            icon={<PlaylistAddRoundedIcon />}
-            label="Add to crate"
-            ariaLabel={`Add to crate: ${record.albumtitle}`}
-            onClick={() => onAddToCrate(record.id)}
-          />
-        )}
-        {/* "delete" (asks first, in a ConfirmDialog), shown in Wantlist and Collection view */}
-        {onDelete && (
-          <LabeledIconButton
-            icon={<DeleteRoundedIcon />}
-            label="Delete"
-            color="error"
-            ariaLabel={`Delete: ${record.albumtitle}`}
-            onClick={() => onDelete(record.id)}
-          />
-        )}
-        {/* "remove" (from this crate only), shown in Crate view */}
-        {onRemove && (
-          <LabeledIconButton
-            icon={<RemoveCircleOutlineRoundedIcon />}
-            label="Remove"
-            color="error"
-            ariaLabel={`Remove: ${record.albumtitle}`}
-            onClick={() => onRemove(record.id)}
-          />
-        )}
+        {addToCollectionButton}
+        {addToCrateButton}
+        {deleteButton}
+        {removeButton}
       </Box>
     </Box>
   );

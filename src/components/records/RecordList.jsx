@@ -16,7 +16,7 @@ function toRecordProps(record) {
     id: record.id,
     albumtitle: record.get("title"),
     artist: record.get("artist_name"),
-    year: record.get("year"),
+    year: record.get("release_year"),
     cover: record.get("cover"),
     cover_url: record.get("cover_url"), // Fallback URL from Discogs
   };
