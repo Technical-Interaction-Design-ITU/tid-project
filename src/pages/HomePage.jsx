@@ -2,10 +2,10 @@ import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
 import HomeView from "../components/HomeView.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrates,
-  getDefaultListIds,
   countRecordsInList,
   deleteCrate,
 } from "../services/recordListServices.js";
@@ -17,6 +17,7 @@ import { useNavigate } from "react-router";
 function HomePage() {
   const navigate = useNavigate();
   const showToast = useToast();
+  const { listIds } = useAuth();
   const [crates, setCrates] = useState([]);
   // record count per list: { collection, wantlist, crates: { [crate.id]: count } }.
   // Empty until loaded; the cards show no count badge until then.
@@ -29,15 +30,15 @@ function HomePage() {
   // load the user's crates, then the record counts of all lists
   // (runs again each time we come back to this page)
   useEffect(() => {
+    if (!listIds) return; // only null for a moment for older users (see AuthProvider)
     getCrates()
       .then(async (result) => {
         setCrates(result); // show the crates right away, counts follow
-        const { collectionId, wantListId } = await getDefaultListIds();
         const [collectionCount, wantlistCount, ...crateCounts] =
           await Promise.all(
             [
-              collectionId,
-              wantListId,
+              listIds.collectionId,
+              listIds.wantListId,
               ...result.map((crate) => crate.get("list_id")),
             ].map(countRecordsInList),
           );
@@ -50,7 +51,7 @@ function HomePage() {
         });
       })
       .catch((err) => console.error(err));
-  }, []);
+  }, [listIds]);
 
   // open the delete ConfirmDialog for a crate (from its ⋮ menu)
   function askDeleteCrate(crate) {

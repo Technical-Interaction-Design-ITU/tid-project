@@ -6,14 +6,16 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { signUp } from "../services/authService.js";
+import { useAuth } from "../hooks/useAuth.js";
 
 // something@something.xx, at least 2 letters after the last dot (e.g. .io, .com, .info)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 // 8+ characters, at least 1 number and 1 special character (anything not a letter, number or space)
 const PASSWORD_RE = /^(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
 
-export default function SignUpPage({ onAuthenticated }) {
+export default function SignUpPage() {
+  // signUp sets the user, and the routes then redirect to Home
+  const { signUp } = useAuth();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,11 +48,9 @@ export default function SignUpPage({ onAuthenticated }) {
 
     setLoading(true);
     try {
-      const user = await signUp(username.trim(), password, email.trim());
-      onAuthenticated(user);
+      await signUp(username.trim(), password, email.trim());
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   }

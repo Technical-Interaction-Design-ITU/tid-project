@@ -5,9 +5,13 @@ import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import AlbumRoundedIcon from "@mui/icons-material/AlbumRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function BottomNav() {
   const location = useLocation();
+  const { user } = useAuth();
+  // only shown when logged in (not on /auth and /signup)
+  if (!user) return null;
   // every page except Add and Profile belongs to the Home tab
   // (e.g. /collection, /wantlist, /crates/..., /new-crate)
   const tab = ["/add", "/profile"].includes(location.pathname)
