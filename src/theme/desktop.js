@@ -7,6 +7,21 @@ export default createTheme(theme, {
       defaultProps: { maxWidth: "md" },
     },
 
+    // On desktop the top bar spans the full width, like the bottom nav. Its content lines up with
+    // the page content: pad by the space beside the `md` Container; the Toolbar's own 24px gutter
+    // then matches the Container's gutter.
+    MuiAppBar: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          maxWidth: "none",
+          paddingInline: `max(0px, calc((100% - ${theme.breakpoints.values.md}px) / 2))`,
+          // replaces the root style from components.js, so repeat these
+          backgroundColor: theme.palette.background.paper,
+          borderBottom: `1px solid ${theme.palette.divider}`,
+        }),
+      },
+    },
+
     // On desktop the bottom nav spans the full width, items spread out.
     // Replaces the root style from components.js, so it repeats the colours.
     MuiBottomNavigation: {
@@ -19,13 +34,7 @@ export default createTheme(theme, {
           paddingInline: `max(${theme.spacing(3)}, calc((100% - ${theme.breakpoints.values.md}px) / 2 + ${theme.spacing(3)}))`,
           backgroundColor: theme.palette.background.paper,
           borderTop: `1px solid ${theme.palette.divider}`,
-          // items only as wide as their content (no side padding, so their edges are flush),
-          // so space-between can spread them out
-          "& .MuiBottomNavigationAction-root": {
-            flex: "0 0 auto",
-            paddingInline: 0,
-            minWidth: 44,
-          },
+          // items keep MUI's mobile size (max 168px wide, rounded hover box), space-between spreads them out
         }),
       },
     },

@@ -1,7 +1,6 @@
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
-import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
 import RecordList from "../components/RecordList";
 import { useToast } from "../hooks/useToast.js";
@@ -63,8 +62,6 @@ export default function ListPage({ kind }) {
       <Stack spacing={2}>
         {listError ? (
           <Alert severity="error">Could not load list: {listError}</Alert>
-        ) : !currentListId ? (
-          <Typography color="text.secondary">Loading records...</Typography>
         ) : (
           <RecordList
             listId={currentListId}

@@ -17,7 +17,7 @@ import { useNavigate } from "react-router";
 function HomePage() {
   const navigate = useNavigate();
   const showToast = useToast();
-  const [crates, setCrates] = useState([]);
+  const [crates, setCrates] = useState(null); // null = still loading
   // record count per list: { collection, wantlist, crates: { [crate.id]: count } }.
   // Empty until loaded; the cards show no count badge until then.
   const [counts, setCounts] = useState({});
@@ -49,7 +49,10 @@ function HomePage() {
           ),
         });
       })
-      .catch((err) => console.error(err));
+      .catch((err) => {
+        console.error(err);
+        setCrates((prev) => prev ?? []); // stop the spinner if loading the crates failed
+      });
   }, []);
 
   // open the delete ConfirmDialog for a crate (from its ⋮ menu)

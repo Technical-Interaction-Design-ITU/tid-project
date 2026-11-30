@@ -97,10 +97,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
   }, [listId]);
 
   // Error handeling
-  if (!listId)
-    return (
-      <Typography color="text.secondary">No records in this list yet.</Typography>
-    );
+  // no listId yet = the parent is still loading it, so keep the spinner (loading starts true)
   if (loading)
     return (
       <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>

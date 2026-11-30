@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1468 346">
+  <defs>
+    <style>
+      .cls-1{fill:#ff8500}
+      .cls-2{fill:#18d66b}
+      .cls-3{fill:#08a9e8}
+      .cls-4{fill:none;stroke:#f7f5ee;stroke-width:5;stroke-linecap:round}
+      .cls-5{fill:none;stroke:#f7f5ee;stroke-width:4.5;stroke-linecap:round}
+      .cls-6{fill:none;stroke:#f7f5ee;stroke-width:4;stroke-linecap:round}
+      .cls-7{fill:none;stroke:#f7f5ee;stroke-width:3.5;stroke-linecap:round}
+      .cls-8{fill:none;stroke:#f7f5ee;stroke-width:3;stroke-linecap:round}
+      .cls-9{fill:#f7f5ee}
+      .cls-10{fill:#101417}
+      .cls-11{font-family:Archivo, sans-serif;font-size:350px;font-weight:900;font-style:italic;fill:#f7f5ee;letter-spacing:-17.5px}
+    </style>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M4.344 86.814 C4.344 72.476 10.915 63.515 24.059 59.931 L169.231 19.605 C189.543 14.228 199.7 19.904 199.7 36.631 L199.7 54.554 L30.331 102.049 C13.006 106.828 4.344 117.88 4.344 135.205 Z" class="cls-1"/>
+    <path d="M67.969 86.814 C68.566 74.269 74.54 66.502 85.891 63.515 L236.441 25.878 C250.181 22.293 257.052 27.073 257.052 40.216 L257.052 63.515 L99.333 107.425 C87.385 111.01 80.515 119.075 78.722 131.621 L69.761 245.429 C67.969 257.975 61.098 264.248 49.15 264.248 L38.397 264.248 L48.254 113.698 C49.449 100.555 56.02 91.594 67.969 86.814 Z" class="cls-2"/>
+    <path d="M103.814 111.906 C105.009 97.568 112.476 88.607 126.217 85.022 L286.624 46.489 C299.767 43.502 306.339 48.878 306.339 62.619 L306.339 93.983 L145.932 133.413 C133.386 136.4 126.217 144.764 124.425 158.505 L113.671 283.066 C112.476 296.21 105.606 302.781 93.06 302.781 L77.826 302.781 L88.58 139.686 C89.775 125.945 94.853 116.685 103.814 111.906 Z" class="cls-3"/>
+    <path d="M128.905 214.961 C128.905 156.56 176.248 109.218 234.649 109.218" class="cls-4"/>
+    <path d="M139.659 214.961 C139.659 162.499 182.187 119.971 234.649 119.971" class="cls-5"/>
+    <path d="M150.413 214.961 C150.413 168.438 188.126 130.725 234.649 130.725" class="cls-6"/>
+    <path d="M161.166 214.961 C161.166 174.377 194.065 141.478 234.649 141.478" class="cls-7"/>
+    <path d="M171.92 214.961 C171.92 180.316 200.004 152.232 234.649 152.232" class="cls-8"/>
+    <circle cx="235.545" cy="214.961" r="34.949" class="cls-9"/>
+    <circle cx="235.545" cy="214.961" r="4.929" class="cls-10"/>
+    <text transform="matrix(0.896 0 0 0.896 268.701 303.229)" x="0" y="0" xml:space="preserve" class="cls-11"><tspan x="0" y="0" textLength="1328.652" lengthAdjust="spacingAndGlyphs">Crates</tspan></text>
+  </g>
+</svg>
