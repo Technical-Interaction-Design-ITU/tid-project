@@ -156,6 +156,19 @@ export default {
     defaultProps: { maxWidth: "sm" },
   },
 
+  // Top bar: same look as the bottom navigation, as wide as the page.
+  MuiAppBar: {
+    defaultProps: { elevation: 0, color: "inherit" },
+    styleOverrides: {
+      root: ({ theme }) => ({
+        maxWidth: theme.breakpoints.values.sm,
+        marginInline: "auto",
+        backgroundColor: theme.palette.background.paper,
+        borderBottom: `1px solid ${theme.palette.divider}`,
+      }),
+    },
+  },
+
   // Bottom navigation
   MuiBottomNavigation: {
     styleOverrides: {

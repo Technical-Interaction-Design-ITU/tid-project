@@ -16,11 +16,7 @@ export default function BackButton() {
   }
 
   return (
-    <IconButton
-      aria-label="Back"
-      onClick={goBack}
-      sx={{ alignSelf: "flex-start" }}
-    >
+    <IconButton aria-label="Back" edge="start" onClick={goBack}>
       <ArrowBackRoundedIcon />
     </IconButton>
   );

@@ -1,5 +1,5 @@
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import TopBar from "../components/TopBar.jsx";
 import HomeView from "../components/HomeView.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import { useToast } from "../hooks/useToast.js";
@@ -75,26 +75,28 @@ function HomePage() {
   }
 
   return (
-    <Stack spacing={2}>
-      <Typography variant="h1">Home</Typography>
-      <HomeView
-        crates={crates}
-        counts={counts}
-        onOpenCollection={() => navigate("/collection")}
-        onOpenWantlist={() => navigate("/wantlist")}
-        onOpenCrate={(crate) => navigate(`/crates/${crate.get("list_id")}`)}
-        onNewCrate={() => navigate("/new-crate")}
-        onDeleteCrate={askDeleteCrate}
-      />
-      <ConfirmDialog
-        openKey={crateDeleteOpen ? crateToDelete.id : null}
-        title={`Delete crate "${crateToDelete?.get("list_name")}"?`}
-        load={() => countRecordsInList(crateToDelete.get("list_id"))}
-        message={deleteCrateMessage}
-        onCancel={() => setCrateDeleteOpen(false)}
-        onConfirm={confirmDeleteCrate}
-      />
-    </Stack>
+    <>
+      <TopBar title="Home" />
+      <Stack spacing={2}>
+        <HomeView
+          crates={crates}
+          counts={counts}
+          onOpenCollection={() => navigate("/collection")}
+          onOpenWantlist={() => navigate("/wantlist")}
+          onOpenCrate={(crate) => navigate(`/crates/${crate.get("list_id")}`)}
+          onNewCrate={() => navigate("/new-crate")}
+          onDeleteCrate={askDeleteCrate}
+        />
+        <ConfirmDialog
+          openKey={crateDeleteOpen ? crateToDelete.id : null}
+          title={`Delete crate "${crateToDelete?.get("list_name")}"?`}
+          load={() => countRecordsInList(crateToDelete.get("list_id"))}
+          message={deleteCrateMessage}
+          onCancel={() => setCrateDeleteOpen(false)}
+          onConfirm={confirmDeleteCrate}
+        />
+      </Stack>
+    </>
   );
 }
 

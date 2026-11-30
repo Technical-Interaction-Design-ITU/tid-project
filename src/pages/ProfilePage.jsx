@@ -1,5 +1,6 @@
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
+import TopBar from "../components/TopBar.jsx";
 import Typography from "@mui/material/Typography";
 import { useToast } from "../hooks/useToast.js";
 
@@ -18,14 +19,16 @@ export default function Profile({ user, onLogOut }) {
   }
 
   return (
-    <Stack spacing={3} sx={{ alignItems: "flex-start" }}>
-      <Typography variant="h1">Profile</Typography>
-      <Typography color="text.secondary">
-        Logged in as {user.get("username")}
-      </Typography>
-      <Button variant="outlined" onClick={handleLogOut}>
-        Log Out
-      </Button>
-    </Stack>
+    <>
+      <TopBar title="Profile" />
+      <Stack spacing={3} sx={{ alignItems: "flex-start" }}>
+        <Typography color="text.secondary">
+          Logged in as {user.get("username")}
+        </Typography>
+        <Button variant="outlined" onClick={handleLogOut}>
+          Log Out
+        </Button>
+      </Stack>
+    </>
   );
 }
