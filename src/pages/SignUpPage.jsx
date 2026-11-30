@@ -8,6 +8,11 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { signUp } from "../services/authService.js";
 
+// something@something.xx, at least 2 letters after the last dot (e.g. .io, .com, .info)
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+// 8+ characters, at least 1 number and 1 special character (anything not a letter, number or space)
+const PASSWORD_RE = /^(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
+
 export default function SignUpPage({ onAuthenticated }) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -24,8 +29,14 @@ export default function SignUpPage({ onAuthenticated }) {
       setError("Username and password are required.");
       return;
     }
-    if (!email.trim()) {
-      setError("Email is required.");
+    if (!EMAIL_RE.test(email.trim())) {
+      setError("Enter a valid email address, e.g. name@example.com.");
+      return;
+    }
+    if (!PASSWORD_RE.test(password)) {
+      setError(
+        "Password must be at least 8 characters, with at least 1 number and 1 special character.",
+      );
       return;
     }
     if (password !== confirmPassword) {
