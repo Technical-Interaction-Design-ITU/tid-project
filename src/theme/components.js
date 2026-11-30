@@ -186,7 +186,7 @@ export default {
     styleOverrides: {
       root: ({ theme }) => ({
         minWidth: 64,
-        color: theme.palette.text.secondary,
+        color: theme.palette.text.primary, // #ffffff labels (icons set their own colour in BottomNav.jsx)
         // rounded box, a little inset from the top and bottom edge of the bar
         borderRadius: theme.shape.borderRadius,
         marginBlock: theme.spacing(0.5),
