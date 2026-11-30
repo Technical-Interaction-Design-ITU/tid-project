@@ -62,7 +62,6 @@ export default function AuthPage({ onAuthenticated }) {
               alignSelf: "center",
               mb: 2,
               paddingBottom: 5,
-              paddingLeft: 3,
             }}
           />
           <Typography variant="h1">Log In</Typography>
