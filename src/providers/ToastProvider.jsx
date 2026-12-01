@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import Toast from "../components/Toast.jsx";
+import Toast from "../components/toasts/Toast.jsx";
 import { ToastContext } from "../hooks/useToast.js";
 
 // Renders one Toast for the whole app and lets any child show it via useToast().

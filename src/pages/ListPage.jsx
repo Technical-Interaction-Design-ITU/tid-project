@@ -2,9 +2,9 @@ import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
 import { useEffect, useState } from "react";
-import RecordList from "../components/RecordList";
+import RecordList from "../components/records/RecordList.jsx";
 import { useToast } from "../hooks/useToast.js";
-import AddToCrateDialog from "./AddToCrateDialog.jsx";
+import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
 import {
   getDefaultListIds,
   moveToRecordList,

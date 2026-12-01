@@ -4,8 +4,8 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
-import ListCard from "./ListCard.jsx";
+import ListTile from "./ListTile.jsx";
+import CrateCard from "../crates/CrateCard.jsx";
 
 // The overview shown on the collection page: two list tiles, then the user's crates.
 // All data and handlers come in as props - this component only draws.
@@ -23,19 +23,15 @@ export default function HomeView({
   return (
     <Stack spacing={2}>
       <Stack direction="row" spacing={2}>
-        <ListCard
-          variant="defaultLists"
+        <ListTile
           title="My collection"
           count={counts.collection}
           onClick={onOpenCollection}
-          sx={{ flex: 1 }}
         />
-        <ListCard
-          variant="defaultLists"
+        <ListTile
           title="Want list"
           count={counts.wantlist}
           onClick={onOpenWantlist}
-          sx={{ flex: 1 }}
         />
       </Stack>
 
@@ -58,20 +54,12 @@ export default function HomeView({
       )}
 
       {crates?.map((crate) => (
-        <ListCard
+        <CrateCard
           key={crate.id}
-          variant="crate"
           title={crate.get("list_name")}
           count={counts.crates?.[crate.id]}
           onClick={() => onOpenCrate(crate)}
-          menuItems={[
-            {
-              icon: <DeleteRoundedIcon />,
-              label: "Delete crate",
-              color: "error",
-              onClick: () => onDeleteCrate(crate),
-            },
-          ]}
+          onDelete={() => onDeleteCrate(crate)}
         />
       ))}
     </Stack>

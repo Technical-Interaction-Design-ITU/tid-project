@@ -3,7 +3,7 @@ import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import RecordList from "../components/RecordList";
+import RecordList from "../components/records/RecordList.jsx";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrate,

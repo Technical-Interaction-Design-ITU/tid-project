@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { createRecordList } from "../services/recordListServices.js";
 import { useToast } from "../hooks/useToast.js";
-import PrimaryButton from "../components/PrimaryButton.jsx";
+import PrimaryButton from "../components/buttons/PrimaryButton.jsx";
 import Container from "@mui/material/Container";
 import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";

@@ -3,20 +3,20 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
-import RecordCard from "./RecordCard.jsx";
-import ConfirmDialog from "./ConfirmDialog.jsx";
+import Record from "./Record.jsx";
+import ConfirmDialog from "../dialogs/ConfirmDialog.jsx";
 import {
   getRecordsInList,
   getCratesForRecord,
-} from "../services/recordListServices.js";
+} from "../../services/recordListServices.js";
 
-// Turn a Parse Record object into the shape the RecordCard component expects
+// Turn a Parse Record object into the shape the Record component expects
 function toRecordProps(record) {
   return {
     id: record.id,
     albumtitle: record.get("title"),
     artist: record.get("artist_name"),
-    year: record.get("year"),
+    year: record.get("release_year"),
     cover: record.get("cover"),
     cover_url: record.get("cover_url"), // Fallback URL from Discogs
   };
@@ -126,7 +126,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
         }}
       >
         {records.map((elem) => (
-          <RecordCard
+          <Record
             key={elem.id}
             record={elem}
             onAddToCollection={

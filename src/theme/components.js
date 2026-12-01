@@ -76,6 +76,10 @@ export default {
     styleOverrides: { root: { minHeight: 44, minWidth: 44 } },
   },
 
+  MuiListItemIcon: {
+    styleOverrides: { root: { color: "inherit" } },
+  },
+
   // Text fields: full width, always a visible label, readable border.
   MuiTextField: {
     defaultProps: { variant: "outlined", fullWidth: true },
@@ -207,4 +211,5 @@ export default {
       label: { fontWeight: 600 },
     },
   },
+
 };

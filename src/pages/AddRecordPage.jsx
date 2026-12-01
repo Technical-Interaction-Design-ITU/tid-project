@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Dialog from "@mui/material/Dialog";
@@ -11,8 +10,8 @@ import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import SearchBox from "../components/SearchBox.jsx";
-import RecordCard from "../components/RecordCard.jsx";
+import SearchBox from "../components/SearchBox/SearchBox.jsx";
+import Record from "../components/records/Record.jsx";
 import { useToast } from "../hooks/useToast.js";
 import { newRecord } from "../services/recordServices.js";
 import { getCollection, getWantList } from "../services/recordListServices.js";
@@ -48,6 +47,7 @@ export default function AddRecordPage() {
           releaseCode: selected.id,
           title: selected.title,
           artistName: selected.artist,
+          releaseYear: selected.year,
           cover: selected.cover,
         },
         list,
@@ -84,17 +84,16 @@ export default function AddRecordPage() {
         {selected && (
           <>
             <DialogContent>
-              <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
-                <RecordCard
-                  record={{
-                    id: selected.id,
-                    albumtitle: selected.title,
-                    artist: selected.artist,
-                    year: selected.year,
-                    cover: selected.cover,
-                  }}
-                />
-              </Box>
+              <Record
+                component="div"
+                record={{
+                  id: selected.id,
+                  albumtitle: selected.title,
+                  artist: selected.artist,
+                  year: selected.year,
+                  cover: selected.cover,
+                }}
+              />
               {error && (
                 <Alert severity="error" sx={{ mt: 2 }}>
                   {error}

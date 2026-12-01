@@ -5,7 +5,7 @@ import { keyframes } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import BackButton from "./BackButton.jsx";
+import BackButton from "./buttons/BackButton.jsx";
 
 // Fixed top bar with the page title, and a back arrow on sub pages (back).
 // Built like BottomNav: a full-width fixed wrapper with the "mui-fixed" class, so the bar

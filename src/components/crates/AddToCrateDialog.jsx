@@ -15,7 +15,7 @@ import {
   getCrates,
   addToRecordList,
   isInRecordList,
-} from "../services/recordListServices.js";
+} from "../../services/recordListServices.js";
 
 /*
     This contains the page for adding a record to a crate.
