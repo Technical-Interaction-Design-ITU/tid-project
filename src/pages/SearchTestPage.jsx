@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import SearchBox from '../components/records/SearchBox.jsx'
+import SearchBox from '../components/SearchBox/SearchBox.jsx'
 import Parse from '../services/parse.js'
 
 // Test page: pick an album, then look up its better cover (MusicBrainz, Discogs fallback).

@@ -10,7 +10,7 @@ import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import SearchBox from "../components/records/SearchBox.jsx";
+import SearchBox from "../components/SearchBox/SearchBox.jsx";
 import Record from "../components/records/Record.jsx";
 import { useToast } from "../hooks/useToast.js";
 import { newRecord } from "../services/recordServices.js";

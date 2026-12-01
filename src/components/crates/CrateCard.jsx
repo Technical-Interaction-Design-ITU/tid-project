@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import IconButton from "@mui/material/IconButton";
@@ -10,12 +9,15 @@ import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
+import CountBadge from "./CountBadge.jsx";
 
 // One crate in the list: title top-left, optional record count bottom-right.
 // `count` is optional - nothing is shown until someone passes it in.
 // onDelete: optional, adds a "⋮" menu with "Delete crate" (the parent asks for confirmation)
 export default function CrateCard({ title, count, onClick, onDelete }) {
   const [menuAnchor, setMenuAnchor] = useState(null); // the ⋮ button while the menu is open
+
+
 
   return (
     // position: relative, so the ⋮ button can sit in the top-right corner.
@@ -38,20 +40,7 @@ export default function CrateCard({ title, count, onClick, onDelete }) {
           {title}
         </Typography>
         {count !== undefined && (
-          <Box
-            sx={{
-              alignSelf: "flex-end",
-              width: 32,
-              height: 32,
-              borderRadius: "50%",
-              border: 1,
-              borderColor: "text.secondary",
-              display: "grid",
-              placeItems: "center",
-            }}
-          >
-            <Typography variant="caption">{count}</Typography>
-          </Box>
+          <CountBadge count={count} sx={{ alignSelf: "flex-end" }} />
         )}
       </CardActionArea>
 
@@ -78,9 +67,9 @@ export default function CrateCard({ title, count, onClick, onDelete }) {
                 setMenuAnchor(null);
                 onDelete();
               }}
-              sx={{ color: "error.main", minHeight: 44 }}
+              sx={{ color: "error.main" }}
             >
-              <ListItemIcon sx={{ color: "inherit" }}>
+              <ListItemIcon>
                 <DeleteRoundedIcon />
               </ListItemIcon>
               <ListItemText>Delete crate</ListItemText>

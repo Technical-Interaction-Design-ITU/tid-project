@@ -63,6 +63,15 @@ export default {
     styleOverrides: { root: { minHeight: 44, minWidth: 44 } },
   },
 
+  // Menu items: same 44px touch target as buttons. Icons take the item's colour,
+  // so a red "Delete" item gets a red icon without extra styling.
+  MuiMenuItem: {
+    styleOverrides: { root: { minHeight: 44 } },
+  },
+  MuiListItemIcon: {
+    styleOverrides: { root: { color: "inherit" } },
+  },
+
   // Text fields: full width, always a visible label, readable border.
   MuiTextField: {
     defaultProps: { variant: "outlined", fullWidth: true },
@@ -119,4 +128,5 @@ export default {
       label: { fontWeight: 600 },
     },
   },
+
 };
