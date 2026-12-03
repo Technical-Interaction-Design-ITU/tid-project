@@ -76,6 +76,10 @@ export default {
     styleOverrides: { root: { minHeight: 44, minWidth: 44 } },
   },
 
+  MuiListItemIcon: {
+    styleOverrides: { root: { color: "inherit" } },
+  },
+
   // Text fields: full width, always a visible label, readable border.
   MuiTextField: {
     defaultProps: { variant: "outlined", fullWidth: true },
@@ -186,10 +190,26 @@ export default {
     styleOverrides: {
       root: ({ theme }) => ({
         minWidth: 64,
-        color: theme.palette.text.secondary,
-        "&.Mui-selected": { color: theme.palette.primary.main },
+        color: theme.palette.text.primary, // #ffffff labels (icons set their own colour in BottomNav.jsx)
+        // rounded box, a little inset from the top and bottom edge of the bar
+        borderRadius: theme.shape.borderRadius,
+        marginBlock: theme.spacing(0.5),
+        // same hover as the crate cards (CardActionArea): faint white overlay, off on touch screens
+        transition: theme.transitions.create(["color", "padding-top", "background-color"], {
+          duration: theme.transitions.duration.short,
+        }),
+        "&:hover": {
+          backgroundColor: theme.palette.action.hover,
+          "@media (hover: none)": { backgroundColor: "transparent" },
+        },
+        // selected tab keeps the box (listed after hover so a tap on phones can't clear it)
+        "&.Mui-selected": {
+          color: theme.palette.primary.main,
+          backgroundColor: theme.palette.action.selected, // 16% white, a bit lighter than hover (8%)
+        },
       }),
       label: { fontWeight: 600 },
     },
   },
+
 };

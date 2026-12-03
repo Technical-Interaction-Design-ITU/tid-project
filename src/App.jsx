@@ -6,7 +6,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import CssBaseline from "@mui/material/CssBaseline";
 import theme from "./theme/index.js";
 import desktopTheme from "./theme/desktop.js";
-import BottomNav from "./components/BottomNav.jsx";
+import BottomNav from "./components/navigation/BottomNav.jsx";
 import ToastProvider from "./providers/ToastProvider.jsx";
 import AuthProvider from "./providers/AuthProvider.jsx";
 

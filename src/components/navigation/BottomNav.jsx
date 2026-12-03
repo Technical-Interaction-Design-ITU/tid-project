@@ -26,25 +26,28 @@ export default function BottomNav() {
       className="mui-fixed"
       sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }}
     >
-      <BottomNavigation value={tab}>
+      <BottomNavigation value={tab} showLabels>
         <BottomNavigationAction
           label="Home"
           value="/"
-          icon={<AlbumRoundedIcon />}
+          icon={<AlbumRoundedIcon sx={{ color: "#ff9700" }} />}
+          sx={{ "&.Mui-selected": { color: "#ff9700" } }}
           component={Link}
           to="/"
         />
         <BottomNavigationAction
           label="Add"
           value="/add"
-          icon={<AddRoundedIcon sx={{ color: "secondary.main" }} />}
+          icon={<AddRoundedIcon sx={{ color: "#20d968" }} />}
+          sx={{ "&.Mui-selected": { color: "#20d968" } }}
           component={Link}
           to="/add"
         />
         <BottomNavigationAction
           label="Profile"
           value="/profile"
-          icon={<PersonRoundedIcon />}
+          icon={<PersonRoundedIcon sx={{ color: "#08aeea" }} />}
+          sx={{ "&.Mui-selected": { color: "#08aeea" } }}
           component={Link}
           to="/profile"
         />

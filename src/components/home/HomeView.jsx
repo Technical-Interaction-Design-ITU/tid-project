@@ -1,13 +1,16 @@
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import CircularProgress from "@mui/material/CircularProgress";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
-import ListCard from "./ListCard.jsx";
+import ListTile from "./ListTile.jsx";
+import CrateCard from "../crates/CrateCard.jsx";
 
 // The overview shown on the collection page: two list tiles, then the user's crates.
 // All data and handlers come in as props - this component only draws.
 // counts: { collection, wantlist, crates; missing counts show no badge
+// crates: null while loading (shows a spinner)
 export default function HomeView({
   crates,
   counts = {},
@@ -20,19 +23,15 @@ export default function HomeView({
   return (
     <Stack spacing={2}>
       <Stack direction="row" spacing={2}>
-        <ListCard
-          variant="defaultLists"
+        <ListTile
           title="My collection"
           count={counts.collection}
           onClick={onOpenCollection}
-          sx={{ flex: 1 }}
         />
-        <ListCard
-          variant="defaultLists"
+        <ListTile
           title="Want list"
           count={counts.wantlist}
           onClick={onOpenWantlist}
-          sx={{ flex: 1 }}
         />
       </Stack>
 
@@ -48,21 +47,19 @@ export default function HomeView({
         New crate
       </Button>
 
-      {crates.map((crate) => (
-        <ListCard
+      {crates === null && (
+        <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
+          <CircularProgress aria-label="Loading crates" />
+        </Box>
+      )}
+
+      {crates?.map((crate) => (
+        <CrateCard
           key={crate.id}
-          variant="crate"
           title={crate.get("list_name")}
           count={counts.crates?.[crate.id]}
           onClick={() => onOpenCrate(crate)}
-          menuItems={[
-            {
-              icon: <DeleteRoundedIcon />,
-              label: "Delete crate",
-              color: "error",
-              onClick: () => onDeleteCrate(crate),
-            },
-          ]}
+          onDelete={() => onDeleteCrate(crate)}
         />
       ))}
     </Stack>

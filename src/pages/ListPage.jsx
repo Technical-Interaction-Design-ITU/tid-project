@@ -5,7 +5,7 @@ import { useState } from "react";
 import RecordList from "../components/RecordList";
 import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
-import AddToCrateDialog from "./AddToCrateDialog.jsx";
+import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
 import {
   moveToRecordList,
   deleteRecordFromLists,

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import CircularProgress from "@mui/material/CircularProgress";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -13,7 +15,7 @@ import {
   getCrates,
   addToRecordList,
   isInRecordList,
-} from "../services/recordListServices.js";
+} from "../../services/recordListServices.js";
 
 /*
     This contains the page for adding a record to a crate.
@@ -74,7 +76,9 @@ export default function AddToCrateDialog({ recordId, onClose, onAdded }) {
       <DialogTitle>Add to crate</DialogTitle>
       <DialogContent>
         {crates === null && !error && (
-          <Typography color="text.secondary">Loading crates...</Typography>
+          <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
+            <CircularProgress aria-label="Loading crates" />
+          </Box>
         )}
         {crates?.length === 0 && (
           <Typography color="text.secondary">
