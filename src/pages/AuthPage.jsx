@@ -9,9 +9,11 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { logIn } from "../services/authService.js";
+import { useAuth } from "../hooks/useAuth.js";
 
-export default function AuthPage({ onAuthenticated }) {
+export default function AuthPage() {
+  // logIn sets the user, and the routes then redirect to Home
+  const { logIn } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -27,11 +29,9 @@ export default function AuthPage({ onAuthenticated }) {
     }
     setLoading(true);
     try {
-      const user = await logIn(username.trim(), password);
-      onAuthenticated(user);
+      await logIn(username.trim(), password);
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   }

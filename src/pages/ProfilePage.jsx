@@ -2,21 +2,11 @@ import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
 import Typography from "@mui/material/Typography";
-import { useToast } from "../hooks/useToast.js";
+import { useAuth } from "../hooks/useAuth.js";
 
-export default function Profile({ user, onLogOut }) {
-  const showToast = useToast();
-
-  // onLogOut (from App.jsx) logs out and clears the user, which sends us to /auth.
-  // The toast is global, so it stays visible on the login page.
-  async function handleLogOut() {
-    try {
-      await onLogOut();
-      showToast("You've been logged out");
-    } catch (err) {
-      showToast(`Could not log out: ${err.message}`, "error");
-    }
-  }
+export default function Profile() {
+  // logOut clears the user, which sends us to /auth, and shows the confirmation-toast itself.
+  const { user, logOut } = useAuth();
 
   return (
     <>
@@ -25,7 +15,7 @@ export default function Profile({ user, onLogOut }) {
         <Typography color="text.secondary">
           Logged in as {user.get("username")}
         </Typography>
-        <Button variant="outlined" onClick={handleLogOut}>
+        <Button variant="outlined" onClick={logOut}>
           Log Out
         </Button>
       </Stack>

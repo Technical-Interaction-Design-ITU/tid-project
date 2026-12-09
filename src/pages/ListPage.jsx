@@ -1,12 +1,12 @@
-import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
-import { useEffect, useState } from "react";
-import RecordList from "../components/records/RecordList.jsx";
+import Typography from "@mui/material/Typography";
+import { useState } from "react";
+import RecordList from "../components/RecordList";
+import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
 import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
 import {
-  getDefaultListIds,
   moveToRecordList,
   deleteRecordFromLists,
 } from "../services/recordListServices.js";
@@ -16,23 +16,16 @@ const titles = {
   wantlist: "My Wantlist",
 };
 
-// The collection (/collection) or the wantlist (/wantlist), picked by `kind`.
+// The collection (/collection) or the wantlist (/wantlist) picked.
 // collection: records can be added to a crate
 // wantlist: records can be moved to the collection
 // both: records can be deleted from all lists
 export default function ListPage({ kind }) {
   const showToast = useToast();
-  // both list ids are loaded, because moving a record needs both
+  // both list ids, because moving a record needs both
   // ({ collectionId, wantListId }, null until loaded)
-  const [listIds, setListIds] = useState(null);
-  const [listError, setListError] = useState(null);
+  const { listIds } = useAuth();
   const [recordForCrate, setRecordForCrate] = useState(null); // record id while AddToCrateDialog is open
-
-  useEffect(() => {
-    getDefaultListIds()
-      .then(setListIds)
-      .catch((err) => setListError(err.message));
-  }, []);
 
   const currentListId =
     kind === "wantlist" ? listIds?.wantListId : listIds?.collectionId;
@@ -60,8 +53,8 @@ export default function ListPage({ kind }) {
     <>
       <TopBar title={titles[kind]} back />
       <Stack spacing={2}>
-        {listError ? (
-          <Alert severity="error">Could not load list: {listError}</Alert>
+        {!currentListId ? (
+          <Typography color="text.secondary">Loading records...</Typography>
         ) : (
           <RecordList
             listId={currentListId}
