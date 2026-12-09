@@ -1,8 +1,8 @@
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
-import OptionsMenu from "./OptionsMenu.jsx";
-import RecordCount from "./RecordCount.jsx";
+import OptionsMenu from "../OptionsMenu.jsx";
+import RecordCount from "../RecordCount.jsx";
 
 // Text style of the title per variant (sizes and layout: theme/components.js, MuiCard variants):
 // defaultLists: "My collection" / "Want list" (side by side)
