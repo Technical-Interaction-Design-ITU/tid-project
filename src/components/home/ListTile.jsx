@@ -1,7 +1,7 @@
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
-import CountBadge from "../crates/CountBadge.jsx";
+import RecordCount from "../RecordCount.jsx";
 
 // A big tappable tile, e.g. "My collection" / "Want list".
 // Two of them sit side by side on the collection page.
@@ -21,7 +21,7 @@ export default function ListTile({ title, count, onClick }) {
       >
         <Typography variant="h3">{title}</Typography>
         {count !== undefined && (
-          <CountBadge count={count} sx={{ alignSelf: "flex-end" }} />
+          <RecordCount count={count} sx={{ alignSelf: "flex-end" }} />
         )}
       </CardActionArea>
     </Card>

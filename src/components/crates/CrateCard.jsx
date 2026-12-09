@@ -9,9 +9,9 @@ import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
-import CountBadge from "./CountBadge.jsx";
+import RecordCount from "../RecordCount.jsx";
 
-// One crate in the list: title top-left, optional record count bottom-right.
+// One crate in the list: title top-left, optional record count bottom-left.
 // `count` is optional - nothing is shown until someone passes it in.
 // onDelete: optional, adds a "⋮" menu with "Delete crate" (the parent asks for confirmation)
 export default function CrateCard({ title, count, onClick, onDelete }) {
@@ -40,7 +40,7 @@ export default function CrateCard({ title, count, onClick, onDelete }) {
           {title}
         </Typography>
         {count !== undefined && (
-          <CountBadge count={count} sx={{ alignSelf: "flex-end" }} />
+          <RecordCount count={count} sx={{ alignSelf: "flex-start" }} />
         )}
       </CardActionArea>
 
