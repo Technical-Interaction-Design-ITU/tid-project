@@ -97,7 +97,7 @@ export default function AddToCrateDialog({ recordId, onClose, onAdded }) {
           ))}
         </List>
         {error && (
-          <Alert severity="error" sx={{ mt: 2 }}>
+          <Alert severity="error">
             {error}
           </Alert>
         )}

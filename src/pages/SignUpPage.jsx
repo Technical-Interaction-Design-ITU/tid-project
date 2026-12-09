@@ -6,7 +6,7 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import { signUp } from "../services/authService.js";
+import { useAuth } from "../hooks/useAuth.js";
 
 // something@something.xx, at least 2 letters after the last dot (e.g. .io, .com, .info)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
@@ -27,7 +27,9 @@ function ErrorBubble({ message, children }) {
       disableFocusListener
       disableTouchListener
       slotProps={{
-        tooltip: { sx: { bgcolor: "#D32F2F", color: "#fff", fontSize: "0.875rem" } },
+        tooltip: {
+          sx: { bgcolor: "#D32F2F", color: "#fff", fontSize: "0.875rem" },
+        },
         arrow: { sx: { color: "#D32F2F" } },
       }}
     >
@@ -36,7 +38,9 @@ function ErrorBubble({ message, children }) {
   );
 }
 
-export default function SignUpPage({ onAuthenticated }) {
+export default function SignUpPage() {
+  // signUp sets the user, and the routes then redirect to Home
+  const { signUp } = useAuth();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,13 +51,18 @@ export default function SignUpPage({ onAuthenticated }) {
 
   // first problem with the form, or null
   function validate() {
-    if (!username.trim()) return { field: "username", message: "Enter a username." };
+    if (!username.trim())
+      return { field: "username", message: "Enter a username." };
     if (!EMAIL_RE.test(email.trim()))
-      return { field: "email", message: "Enter a valid email address, e.g. name@example.com." };
+      return {
+        field: "email",
+        message: "Enter a valid email address, e.g. name@example.com.",
+      };
     if (!PASSWORD_RE.test(password))
       return {
         field: "password",
-        message: "Password must be at least 8 characters, with at least 1 number and 1 special character.",
+        message:
+          "Password must be at least 8 characters, with at least 1 number and 1 special character.",
       };
     if (password !== confirmPassword)
       return { field: "confirm", message: "Passwords do not match." };
@@ -68,11 +77,15 @@ export default function SignUpPage({ onAuthenticated }) {
 
     setLoading(true);
     try {
-      const user = await signUp(username.trim(), password, email.trim());
-      onAuthenticated(user);
+      await signUp(username.trim(), password, email.trim());
     } catch (err) {
       // Parse error codes: 202 username taken, 203 email taken, 125 invalid email
-      const field = err.code === 202 ? "username" : [203, 125].includes(err.code) ? "email" : "submit";
+      const field =
+        err.code === 202
+          ? "username"
+          : [203, 125].includes(err.code)
+            ? "email"
+            : "submit";
       setError({ field, message: err.message });
     } finally {
       setLoading(false);

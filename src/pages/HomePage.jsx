@@ -3,10 +3,10 @@ import TopBar from "../components/TopBar.jsx";
 import HomeView from "../components/home/HomeView.jsx";
 import ConfirmDialog from "../components/dialogs/ConfirmDialog.jsx";
 import ShareDialog from "../components/dialogs/ShareDialog.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
 import {
   getCrates,
-  getDefaultListIds,
   countRecordsInList,
   deleteCrate,
 } from "../services/recordListServices.js";
@@ -24,6 +24,7 @@ import { useNavigate } from "react-router";
 function HomePage() {
   const navigate = useNavigate();
   const showToast = useToast();
+  const { listIds } = useAuth();
   const [crates, setCrates] = useState(null); // null = still loading
   // lists others shared with me (null = still loading)
   const [sharedLists, setSharedLists] = useState(null);
@@ -46,15 +47,15 @@ function HomePage() {
   // load the user's crates, then the record counts of all lists
   // (runs again each time we come back to this page)
   useEffect(() => {
+    if (!listIds) return; // only null for a moment for older users (see AuthProvider)
     getCrates()
       .then(async (result) => {
         setCrates(result); // show the crates right away, counts follow
-        const { collectionId, wantListId } = await getDefaultListIds();
         const [collectionCount, wantlistCount, ...crateCounts] =
           await Promise.all(
             [
-              collectionId,
-              wantListId,
+              listIds.collectionId,
+              listIds.wantListId,
               ...result.map((crate) => crate.get("list_id")),
             ].map(countRecordsInList),
           );
@@ -70,7 +71,7 @@ function HomePage() {
         console.error(err);
         setCrates((prev) => prev ?? []); // stop the spinner if loading the crates failed
       });
-  }, []);
+  }, [listIds]);
 
   // load the lists other users shared with me (they come with their counts)
   useEffect(() => {

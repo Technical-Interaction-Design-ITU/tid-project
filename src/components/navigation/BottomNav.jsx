@@ -5,9 +5,13 @@ import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import AlbumRoundedIcon from "@mui/icons-material/AlbumRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
+import { useAuth } from "../../hooks/useAuth.js";
 
 export default function BottomNav() {
   const location = useLocation();
+  const { user } = useAuth();
+  // only shown when logged in (not on /auth and /signup)
+  if (!user) return null;
   // a tab is only selected on its own page; on /collection, /wantlist, /crates/... none is
   const tab = location.pathname;
 

@@ -8,6 +8,7 @@ import SignUpPage from "./pages/SignUpPage.jsx";
 import NewCrate from "./pages/NewCrate.jsx";
 import ListPage from "./pages/ListPage.jsx";
 import CratePage from "./pages/CratePage.jsx";
+import { useAuth } from "./hooks/useAuth.js";
 
 function NotFound() {
   return (
@@ -17,7 +18,8 @@ function NotFound() {
   );
 }
 
-export default function AppRoutes({ user, onAuthenticated, onLogOut }) {
+export default function AppRoutes() {
+  const { user } = useAuth();
   // Pages that need a login: show the page if logged in, otherwise go to /auth.
   const requireUser = (page) => (user ? page : <Navigate to="/auth" replace />);
   // Login/sign-up pages: once logged in, go to Home instead.
@@ -46,20 +48,11 @@ export default function AppRoutes({ user, onAuthenticated, onLogOut }) {
       />
       <Route path="/add" element={requireUser(<AddRecord />)} />
       <Route path="/new-crate" element={requireUser(<NewCrate />)} />
-      <Route
-        path="/profile"
-        element={requireUser(<Profile user={user} onLogOut={onLogOut} />)}
-      />
+      <Route path="/profile" element={requireUser(<Profile />)} />
       <Route path="/search-test" element={requireUser(<SearchTestPage />)} />
 
-      <Route
-        path="/auth"
-        element={guestOnly(<AuthPage onAuthenticated={onAuthenticated} />)}
-      />
-      <Route
-        path="/signup"
-        element={guestOnly(<SignUpPage onAuthenticated={onAuthenticated} />)}
-      />
+      <Route path="/auth" element={guestOnly(<AuthPage />)} />
+      <Route path="/signup" element={guestOnly(<SignUpPage />)} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -89,7 +89,7 @@ export default function ConfirmDialog({
           <Typography>{message(current?.data)}</Typography>
         )}
         {error && (
-          <Alert severity="error" sx={{ mt: 2 }}>
+          <Alert severity="error">
             {error}
           </Alert>
         )}
@@ -99,7 +99,7 @@ export default function ConfirmDialog({
           {cancelLabel}
         </Button>
         <Button
-          color="error"
+          color="danger"
           disabled={working || isLoading || Boolean(current?.error)}
           onClick={handleConfirm}
         >

@@ -7,11 +7,10 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
 import VisibilityOffRoundedIcon from "@mui/icons-material/VisibilityOffRounded";
-import ListTile from "./ListTile.jsx";
-import CrateCard from "../crates/CrateCard.jsx";
+import ListCard from "./ListCard.jsx";
 import { sharedListTitle } from "../../services/shareServices.js";
 
-// The overview shown on the collection page: two list tiles, then the user's crates.
+// The overview shown on the collection page: two list cards, then the user's crates.
 // All data and handlers come in as props - this component only draws.
 // counts: { collection, wantlist, crates; missing counts show no badge
 // crates: null while loading (shows a spinner)
@@ -43,15 +42,19 @@ export default function HomeView({
   return (
     <Stack spacing={2}>
       <Stack direction="row" spacing={2}>
-        <ListTile
+        <ListCard
+          variant="defaultLists"
           title="My collection"
           count={counts.collection}
           onClick={onOpenCollection}
+          sx={{ flex: 1 }}
         />
-        <ListTile
+        <ListCard
+          variant="defaultLists"
           title="Want list"
           count={counts.wantlist}
           onClick={onOpenWantlist}
+          sx={{ flex: 1 }}
         />
       </Stack>
 
@@ -74,8 +77,9 @@ export default function HomeView({
       )}
 
       {crates?.map((crate) => (
-        <CrateCard
+        <ListCard
           key={crate.id}
+          variant="crate"
           title={crate.get("list_name")}
           subtitle={sharedWithText(sharesByList[crate.get("list_id")])}
           count={counts.crates?.[crate.id]}
@@ -108,8 +112,9 @@ export default function HomeView({
       )}
 
       {sharedLists?.map((list) => (
-        <CrateCard
+        <ListCard
           key={list.listId}
+          variant="crate"
           title={sharedListTitle(list)}
           count={list.count}
           onClick={() => onOpenSharedList(list)}
