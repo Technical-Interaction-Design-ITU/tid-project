@@ -14,6 +14,7 @@ import {
 function toRecordProps(record) {
   return {
     id: record.id,
+    releaseCode: record.get("release_code"), // the Discogs id
     albumtitle: record.get("title"),
     artist: record.get("artist_name"),
     year: record.get("release_year"),
@@ -27,7 +28,19 @@ function toRecordProps(record) {
 // onAddToCrate: adds a record to a crate as well (it stays in this list)
 // onDelete(id, record): deletes a record from all lists, after ConfirmDialog
 // onRemove(id, record): removes a record from this list only, no confirmation
-function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemove }) {
+// onSearch(id, record): search for the album, e.g. to add it to my own lists
+//   (used for shared lists)
+// loadRecords(listId): how to fetch the records, e.g. via getSharedList for a
+// list someone shared with me (then pass only onSearch: shared lists are view only)
+function RecordList({
+  listId,
+  loadRecords = getRecordsInList,
+  onAddToCollection,
+  onAddToCrate,
+  onDelete,
+  onRemove,
+  onSearch,
+}) {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -80,7 +93,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
 
     setLoading(true);
     setError(null);
-    getRecordsInList(listId)
+    loadRecords(listId)
       .then((result) => {
         if (!cancelled) setRecords(result.map(toRecordProps));
       })
@@ -94,7 +107,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
     return () => {
       cancelled = true;
     };
-  }, [listId]);
+  }, [listId, loadRecords]);
 
   // Error handeling
   // no listId yet = the parent is still loading it, so keep the spinner (loading starts true)
@@ -134,6 +147,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
                 ? (id) => runAndRemove(onAddToCollection, id)
                 : undefined
             }
+            onSearch={onSearch ? (id) => onSearch(id, findRecord(id)) : undefined}
             onAddToCrate={onAddToCrate}
             onDelete={onDelete ? askDelete : undefined}
             onRemove={onRemove ? (id) => runAndRemove(onRemove, id) : undefined}

@@ -1,5 +1,5 @@
 import Parse from "./parse.js";
-import { addToRecordList } from "./recordListServices.js";
+import { addToRecordList, getDefaultListIds } from "./recordListServices.js";
 
 const Record = Parse.Object.extend("Record");
 
@@ -42,4 +42,25 @@ export const newRecord = async (recordData, recordList) => {
     throw err;
   }
   return record;
+};
+
+// Which of my default lists already has this album: "collection", "want list" or null.
+// releaseCode: the Discogs id (a search result's id). Only finds my own records,
+// since Record rows are owner-only.
+export const findInDefaultLists = async (releaseCode) => {
+  if (!releaseCode) return null;
+  const [{ collectionId, wantListId }, mine] = await Promise.all([
+    getDefaultListIds(),
+    new Parse.Query(Record).equalTo("release_code", String(releaseCode)).find(),
+  ]);
+  if (mine.length === 0) return null;
+  const link = await new Parse.Query("Stored_in")
+    .containedIn(
+      "record_id",
+      mine.map((r) => r.id),
+    )
+    .containedIn("record_list_id", [collectionId, wantListId])
+    .first();
+  if (!link) return null;
+  return link.get("record_list_id") === collectionId ? "collection" : "want list";
 };

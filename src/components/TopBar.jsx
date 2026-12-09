@@ -16,7 +16,8 @@ import BackButton from "./buttons/BackButton.jsx";
 const logoFadeOut = keyframes`from { opacity: 1; } to { opacity: 0; }`;
 const logoFadeIn = keyframes`from { opacity: 0; } to { opacity: 1; }`;
 
-export default function TopBar({ title, back = false }) {
+// action: optional button(s) on the right, e.g. a share button
+export default function TopBar({ title, back = false, action }) {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
     <>
@@ -55,6 +56,7 @@ export default function TopBar({ title, back = false }) {
                 animation: `${back ? logoFadeOut : logoFadeIn} ${reduceMotion ? 0 : 200}ms ease-in-out`,
               }}
             />
+            {action && <Box sx={{ ml: "auto", flexShrink: 0 }}>{action}</Box>}
           </Toolbar>
         </AppBar>
       </Box>

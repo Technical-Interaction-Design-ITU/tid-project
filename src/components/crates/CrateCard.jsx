@@ -1,23 +1,22 @@
-import { useState } from "react";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
-import IconButton from "@mui/material/IconButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
-import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
-import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import CountBadge from "./CountBadge.jsx";
+import OptionsMenu from "../OptionsMenu.jsx";
 
 // One crate in the list: title top-left, optional record count bottom-right.
 // `count` is optional - nothing is shown until someone passes it in.
-// onDelete: optional, adds a "⋮" menu with "Delete crate" (the parent asks for confirmation)
-export default function CrateCard({ title, count, onClick, onDelete }) {
-  const [menuAnchor, setMenuAnchor] = useState(null); // the ⋮ button while the menu is open
-
-
+// subtitle: optional small text under the title, e.g. "Shared with anna, bob"
+// menuItems: optional, adds a "⋮" menu (see OptionsMenu for the item shape),
+//   e.g. "Share crate" / "Delete crate". No items = no ⋮ button.
+export default function CrateCard({
+  title,
+  subtitle,
+  count,
+  menuItems,
+  onClick,
+}) {
+  const hasMenu = Boolean(menuItems?.length);
 
   return (
     // position: relative, so the ⋮ button can sit in the top-right corner.
@@ -36,47 +35,28 @@ export default function CrateCard({ title, count, onClick, onDelete }) {
         }}
       >
         {/* right padding keeps long titles clear of the ⋮ button */}
-        <Typography variant="subtitle1" sx={{ pr: onDelete ? 5 : 0 }}>
+        <Typography variant="subtitle1" sx={{ pr: hasMenu ? 5 : 0 }}>
           {title}
         </Typography>
+        {subtitle && (
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ pr: hasMenu ? 5 : 0 }}
+          >
+            {subtitle}
+          </Typography>
+        )}
         {count !== undefined && (
           <CountBadge count={count} sx={{ alignSelf: "flex-end" }} />
         )}
       </CardActionArea>
 
-      {onDelete && (
-        <>
-          <IconButton
-            aria-label={`Options for crate ${title}`}
-            aria-haspopup="true"
-            aria-expanded={menuAnchor ? "true" : undefined}
-            onClick={(e) => setMenuAnchor(e.currentTarget)}
-            sx={{ position: "absolute", top: 4, right: 4 }}
-          >
-            <MoreVertRoundedIcon />
-          </IconButton>
-          <Menu
-            anchorEl={menuAnchor}
-            open={Boolean(menuAnchor)}
-            onClose={() => setMenuAnchor(null)}
-            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-            transformOrigin={{ vertical: "top", horizontal: "right" }}
-          >
-            <MenuItem
-              onClick={() => {
-                setMenuAnchor(null);
-                onDelete();
-              }}
-              sx={{ color: "error.main" }}
-            >
-              <ListItemIcon>
-                <DeleteRoundedIcon />
-              </ListItemIcon>
-              <ListItemText>Delete crate</ListItemText>
-            </MenuItem>
-          </Menu>
-        </>
-      )}
+      <OptionsMenu
+        ariaLabel={`Options for crate ${title}`}
+        items={menuItems}
+        sx={{ position: "absolute", top: 4, right: 4 }}
+      />
     </Card>
   );
 }

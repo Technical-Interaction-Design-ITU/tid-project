@@ -1,10 +1,13 @@
 import Alert from "@mui/material/Alert";
+import IconButton from "@mui/material/IconButton";
+import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
 import { useEffect, useState } from "react";
 import RecordList from "../components/records/RecordList.jsx";
 import { useToast } from "../hooks/useToast.js";
 import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
+import ShareDialog from "../components/dialogs/ShareDialog.jsx";
 import {
   getDefaultListIds,
   moveToRecordList,
@@ -27,6 +30,7 @@ export default function ListPage({ kind }) {
   const [listIds, setListIds] = useState(null);
   const [listError, setListError] = useState(null);
   const [recordForCrate, setRecordForCrate] = useState(null); // record id while AddToCrateDialog is open
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     getDefaultListIds()
@@ -58,7 +62,20 @@ export default function ListPage({ kind }) {
 
   return (
     <>
-      <TopBar title={titles[kind]} back />
+      <TopBar
+        title={titles[kind]}
+        back
+        action={
+          currentListId && (
+            <IconButton
+              aria-label={`Share ${titles[kind]}`}
+              onClick={() => setShareOpen(true)}
+            >
+              <ShareRoundedIcon />
+            </IconButton>
+          )
+        }
+      />
       <Stack spacing={2}>
         {listError ? (
           <Alert severity="error">Could not load list: {listError}</Alert>
@@ -79,6 +96,11 @@ export default function ListPage({ kind }) {
             showToast(`Added to "${crate.get("list_name")}"`);
             setRecordForCrate(null);
           }}
+        />
+        <ShareDialog
+          listId={shareOpen ? currentListId : null}
+          listName={titles[kind]}
+          onClose={() => setShareOpen(false)}
         />
       </Stack>
     </>
