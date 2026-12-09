@@ -1,6 +1,5 @@
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
-import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import RecordList from "../components/records/RecordList";
 import { useAuth } from "../hooks/useAuth.js";
@@ -53,18 +52,15 @@ export default function ListPage({ kind }) {
     <>
       <TopBar title={titles[kind]} back />
       <Stack spacing={2}>
-        {!currentListId ? (
-          <Typography color="text.secondary">Loading records...</Typography>
-        ) : (
-          <RecordList
-            listId={currentListId}
-            onAddToCollection={
-              kind === "wantlist" ? handleAddToCollection : undefined
-            }
-            onAddToCrate={kind === "collection" ? setRecordForCrate : undefined}
-            onDelete={handleDelete}
-          />
-        )}
+        {/* RecordList shows its own spinner until listIds (and so currentListId) are loaded */}
+        <RecordList
+          listId={currentListId}
+          onAddToCollection={
+            kind === "wantlist" ? handleAddToCollection : undefined
+          }
+          onAddToCrate={kind === "collection" ? setRecordForCrate : undefined}
+          onDelete={handleDelete}
+        />
         <AddToCrateDialog
           recordId={recordForCrate}
           onClose={() => setRecordForCrate(null)}
