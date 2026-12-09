@@ -2,7 +2,7 @@ import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
-import RecordList from "../components/RecordList";
+import RecordList from "../components/records/RecordList";
 import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
 import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
