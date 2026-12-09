@@ -1,4 +1,4 @@
-import { BrowserRouter } from "react-router";
+import { HashRouter } from "react-router";
 import AppRoutes from "./routes.jsx";
 import Container from "@mui/material/Container";
 import { ThemeProvider } from "@mui/material/styles";
@@ -17,7 +17,7 @@ export default function App() {
   return (
     <ThemeProvider theme={isDesktop ? desktopTheme : theme}>
       <CssBaseline />
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <HashRouter>
         {/* Global toast: any page can call useToast() to show a confirmation */}
         <ToastProvider>
           {/* Global login state: any page can call useAuth() to get the user.
@@ -30,7 +30,7 @@ export default function App() {
             <BottomNav />
           </AuthProvider>
         </ToastProvider>
-      </BrowserRouter>
+      </HashRouter>
     </ThemeProvider>
   );
 }
