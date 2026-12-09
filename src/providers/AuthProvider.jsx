@@ -71,7 +71,9 @@ export default function AuthProvider({ children }) {
   const listIds = useMemo(
     () =>
       readListIds(user) ??
-      (fallbackListIds?.userId === user?.id ? fallbackListIds.ids : null),
+      // user && fallbackListIds: while logged out both ids are undefined, so the
+      // comparison alone would match and read .ids of null
+      (user && fallbackListIds?.userId === user.id ? fallbackListIds.ids : null),
     [user, fallbackListIds],
   );
 
