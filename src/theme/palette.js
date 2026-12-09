@@ -32,6 +32,12 @@ export default {
     main: "#FBE7D3",
     contrastText: "#1D1B19",
   },
+  // Bright red for destructive actions (Delete in the ⋮ menu, the confirm button).
+  // Not `error`: that one is cream, for alerts/toasts. 4.6:1 on paper, dark text 5.4:1 on it.
+  danger: {
+    main: "#FF5252",
+    contrastText: "#1D1B19",
+  },
   warning: {
     main: "#FBE7D3",
     contrastText: "#1D1B19",

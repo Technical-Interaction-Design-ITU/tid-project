@@ -3,14 +3,14 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
-import Record from "./Record.jsx";
+import RecordCard from "../RecordCard.jsx";
 import ConfirmDialog from "../dialogs/ConfirmDialog.jsx";
 import {
   getRecordsInList,
   getCratesForRecord,
 } from "../../services/recordListServices.js";
 
-// Turn a Parse Record object into the shape the Record component expects
+// Turn a Parse Record object into the shape the RecordCard component expects
 function toRecordProps(record) {
   return {
     id: record.id,
@@ -100,7 +100,7 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
   // no listId yet = the parent is still loading it, so keep the spinner (loading starts true)
   if (loading)
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
+      <Box className="RecordList-loading">
         <CircularProgress aria-label="Loading records" />
       </Box>
     );
@@ -114,19 +114,9 @@ function RecordList({ listId, onAddToCollection, onAddToCrate, onDelete, onRemov
   return (
     <>
       {actionError && <Alert severity="error">{actionError}</Alert>}
-      <Box
-        component="ul"
-        sx={{
-          listStyle: "none",
-          m: 0,
-          p: 0,
-          display: "flex",
-          flexDirection: "column",
-          gap: 1.5,
-        }}
-      >
+      <Box component="ul" className="RecordList">
         {records.map((elem) => (
-          <Record
+          <RecordCard
             key={elem.id}
             record={elem}
             onAddToCollection={

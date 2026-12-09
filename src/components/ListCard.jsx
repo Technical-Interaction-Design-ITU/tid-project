@@ -15,25 +15,17 @@ const TITLE_VARIANT = {
 // A tappable card for a list: title top-left, optional record count bottom-right.
 // count: optional, nothing is shown until someone passes it in
 // menuItems: optional, adds a "⋮" menu (see OptionsMenu for the item shape)
-// sx: extra styles for the Card, e.g. { flex: 1 } to share a row
 export default function ListCard({
   variant = "crate",
   title,
   count,
   menuItems,
   onClick,
-  sx,
 }) {
-  const hasMenu = Boolean(menuItems?.length);
-
   return (
-    <Card variant={variant} sx={{ position: "relative", ...sx }}>
+    <Card variant={variant}>
       <CardActionArea onClick={onClick}>
-        {/* right padding keeps long titles clear of the ⋮ button */}
-        <Typography
-          variant={TITLE_VARIANT[variant]}
-          sx={{ pr: hasMenu ? 5 : 0 }}
-        >
+        <Typography variant={TITLE_VARIANT[variant]} className="ListCard-title">
           {title}
         </Typography>
         {count !== undefined && <RecordCount count={count} />}
@@ -42,7 +34,6 @@ export default function ListCard({
       <OptionsMenu
         ariaLabel={`Options for ${title}`}
         items={menuItems}
-        sx={{ position: "absolute", top: 4, right: 4 }}
       />
     </Card>
   );
