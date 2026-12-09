@@ -5,7 +5,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
-import ListCard from "../ListCard.jsx";
+import ListCard from "./ListCard.jsx";
 
 // The overview shown on the collection page: two list cards, then the user's crates.
 // All data and handlers come in as props - this component only draws.
