@@ -10,9 +10,9 @@ import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 // Renders nothing if there are no items, so cards without actions show no button.
 //
 // ariaLabel: name for the ⋮ button, e.g. "Options for Abbey Road"
-// items: [{ icon, label, onClick, color }] - color "error" for destructive actions
-// sx: placement of the ⋮ button, e.g. absolute in the card's top-right corner
-export default function OptionsMenu({ ariaLabel, items, sx }) {
+// items: [{ icon, label, onClick, color }] - color "danger" for destructive actions (.OptionsMenu-danger in the theme)
+// The ⋮ button sits in the top-right corner of its card: theme/components.js (.OptionsMenu).
+export default function OptionsMenu({ ariaLabel, items }) {
   const [anchor, setAnchor] = useState(null); // the ⋮ button while the menu is open
 
   if (!items?.length) return null;
@@ -24,7 +24,7 @@ export default function OptionsMenu({ ariaLabel, items, sx }) {
         aria-haspopup="true"
         aria-expanded={anchor ? "true" : undefined}
         onClick={(e) => setAnchor(e.currentTarget)}
-        sx={sx}
+        className="OptionsMenu"
       >
         <MoreVertRoundedIcon />
       </IconButton>
@@ -42,9 +42,9 @@ export default function OptionsMenu({ ariaLabel, items, sx }) {
               setAnchor(null);
               item.onClick();
             }}
-            sx={item.color && { color: `${item.color}.main` }}
+            className={item.color && `OptionsMenu-${item.color}`}
           >
-            <ListItemIcon sx={{ color: "inherit" }}>{item.icon}</ListItemIcon>
+            <ListItemIcon>{item.icon}</ListItemIcon>
             <ListItemText>{item.label}</ListItemText>
           </MenuItem>
         ))}

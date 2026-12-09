@@ -11,7 +11,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import SearchBox from "../components/SearchBox/SearchBox.jsx";
-import Record from "../components/records/Record.jsx";
+import RecordCard from "../components/RecordCard.jsx";
 import { useToast } from "../hooks/useToast.js";
 import { newRecord } from "../services/recordServices.js";
 import { getCollection, getWantList } from "../services/recordListServices.js";
@@ -64,11 +64,10 @@ export default function AddRecordPage() {
   return (
     <Dialog fullScreen open onClose={close}>
       <Container>
-        <Stack spacing={3} sx={{ py: 3 }}>
+        <Stack spacing={3} className="DialogPage">
           <IconButton
             aria-label="Close"
             onClick={close}
-            sx={{ alignSelf: "flex-start" }}
           >
             <CloseRoundedIcon />
           </IconButton>
@@ -84,7 +83,7 @@ export default function AddRecordPage() {
         {selected && (
           <>
             <DialogContent>
-              <Record
+              <RecordCard
                 component="div"
                 record={{
                   id: selected.id,
@@ -95,7 +94,7 @@ export default function AddRecordPage() {
                 }}
               />
               {error && (
-                <Alert severity="error" sx={{ mt: 2 }}>
+                <Alert severity="error">
                   {error}
                 </Alert>
               )}
