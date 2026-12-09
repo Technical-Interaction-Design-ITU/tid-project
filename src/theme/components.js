@@ -31,8 +31,6 @@ export default {
         color: theme.palette.text.secondary,
         "& svg": { fontSize: 20 },
       },
-      // <OptionsMenu>: the ⋮ button, top-right corner of its card (MuiCard root is position: relative).
-      ".OptionsMenu": { position: "absolute", top: 4, right: 4 },
       // full-screen dialog pages (e.g. Add record): padded column, close button top-left
       ".DialogPage": {
         paddingBlock: theme.spacing(3),
@@ -164,13 +162,20 @@ export default {
       root: ({ theme }) => ({
         position: "relative", // anchors the ⋮ button (.OptionsMenu)
         border: `1px solid ${theme.palette.divider}`,
+        // <OptionsMenu>: the ⋮ button in the top-right corner. Set here, not globally:
+        // MUI's button styles (position: relative) load later and would win over a global rule.
+        "& .OptionsMenu": { position: "absolute", top: 4, right: 4 },
       }),
     },
     variants: [
-      // <ListCard variant="defaultLists">: big card for "My collection" / "Want list".
+      // <ListCard variant="defaultLists">: big card for "My collection" / "Want list",
+      // side by side, each taking half the row.
       {
         props: { variant: "defaultLists" },
-        style: ({ theme }) => listCard(theme, { height: 120 }, "bottom-right"),
+        style: ({ theme }) => ({
+          flex: 1,
+          ...listCard(theme, { height: 120 }, "bottom-right"),
+        }),
       },
       // <ListCard variant="crate">: one crate in the crate list.
       {

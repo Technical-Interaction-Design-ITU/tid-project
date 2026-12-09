@@ -47,14 +47,12 @@ export default function HomeView({
           title="My collection"
           count={counts.collection}
           onClick={onOpenCollection}
-          sx={{ flex: 1 }}
         />
         <ListCard
           variant="defaultLists"
           title="Want list"
           count={counts.wantlist}
           onClick={onOpenWantlist}
-          sx={{ flex: 1 }}
         />
       </Stack>
 
@@ -93,7 +91,7 @@ export default function HomeView({
             {
               icon: <DeleteRoundedIcon />,
               label: "Delete crate",
-              color: "error",
+              color: "danger",
               onClick: () => onDeleteCrate(crate),
             },
           ]}
