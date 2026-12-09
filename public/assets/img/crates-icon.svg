@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" role="img" aria-labelledby="title desc">
+  <title id="title">Crates icon</title>
+  <desc id="desc">Three overlapping orange, green and blue crate-like shapes framing a vinyl record with white grooves.</desc>
+  <!-- Rear orange layer -->
+  <path d="M0 83 Q0 59 22 53 L184 8 Q218 -1 218 27 L218 47 L29 100 Q0 108 0 137 Z" fill="#FF8500"/>
+  <!-- Middle green layer -->
+  <path d="M71 83 Q72 62 91 57 L259 15 Q282 9 282 31 L282 57 L106 106 Q86 112 83 133 L73 260 Q70 281 50 281 L38 281 L49 113 Q51 91 71 83 Z"
+        fill="#18D66B"/>
+  <!-- Front blue layer, open toward the record -->
+  <path d="M111 111 Q113 87 136 81 L315 38 Q337 33 337 56 L337 91 L158 135 Q137 140 134 163 L122 302 Q120 324 99 324 L82 324 L94 142 Q96 119 111 111 Z"
+        fill="#08A9E8"/>
+  <!-- Vinyl disc, dark area is transparent so the app background shows through -->
+  <path d="M139 226 A118 118 0 0 1 257 108" fill="none" stroke="#F7F5EE" stroke-width="5" stroke-linecap="round"/>
+  <path d="M151 226 A106 106 0 0 1 257 120" fill="none" stroke="#F7F5EE" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M163 226 A94 94 0 0 1 257 132" fill="none" stroke="#F7F5EE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M175 226 A82 82 0 0 1 257 144" fill="none" stroke="#F7F5EE" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M187 226 A70 70 0 0 1 257 156" fill="none" stroke="#F7F5EE" stroke-width="3" stroke-linecap="round"/>
+  <!-- Center label -->
+  <circle cx="258" cy="226" r="39" fill="#F7F5EE"/>
+  <circle cx="258" cy="226" r="5.5" fill="#101417"/>
+</svg>
