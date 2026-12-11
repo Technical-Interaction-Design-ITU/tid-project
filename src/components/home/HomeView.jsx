@@ -99,13 +99,13 @@ export default function HomeView({
       ))}
 
       <Typography variant="subtitle1" color="text.secondary">
-        Shared crates
+        Crates shared with you
       </Typography>
 
       {sharedLists?.length === 0 && (
         <Typography variant="body2" color="text.secondary">
-          No one has shared a crate with you yet. When someone does, it shows
-          up here.
+          No one has shared a crate with you yet. When someone does, it shows up
+          here.
         </Typography>
       )}
 

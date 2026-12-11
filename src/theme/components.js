@@ -2,10 +2,9 @@
 // Applies to every instance in the app. Page-specific layout does NOT belong here.
 
 // Shared look of <ListCard> (Card variants "defaultLists" and "crate").
-// The title sits at the top, the optional <RecordCount> at the bottom.
-// size: height of the card; countPosition: "bottom-left" or "bottom-right"
-const COUNT_ALIGN = { "bottom-left": "flex-start", "bottom-right": "flex-end" };
-const listCard = (theme, size, countPosition) => ({
+// The title sits at the top, the optional <RecordCount> in the bottom-right corner.
+// size: height of the card
+const listCard = (theme, size) => ({
   "& .MuiCardActionArea-root": {
     ...size,
     padding: theme.spacing(2),
@@ -14,7 +13,7 @@ const listCard = (theme, size, countPosition) => ({
     alignItems: "stretch",
     justifyContent: "space-between",
   },
-  "& .RecordCount": { alignSelf: COUNT_ALIGN[countPosition] },
+  "& .RecordCount": { alignSelf: "flex-end" },
   // right padding keeps long titles clear of the ⋮ button
   "&:has(.OptionsMenu) .ListCard-title": { paddingRight: theme.spacing(5) },
 });
@@ -174,13 +173,13 @@ export default {
         props: { variant: "defaultLists" },
         style: ({ theme }) => ({
           flex: 1,
-          ...listCard(theme, { height: 120 }, "bottom-right"),
+          ...listCard(theme, { height: 120 }),
         }),
       },
       // <ListCard variant="crate">: one crate in the crate list.
       {
         props: { variant: "crate" },
-        style: ({ theme }) => listCard(theme, { minHeight: 88 }, "bottom-left"),
+        style: ({ theme }) => listCard(theme, { minHeight: 88 }),
       },
       // <RecordCard>: one record row, cover on the left, title and artist next to it.
       {
