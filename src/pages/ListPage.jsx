@@ -1,11 +1,13 @@
+import IconButton from "@mui/material/IconButton";
+import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
 import Stack from "@mui/material/Stack";
 import TopBar from "../components/TopBar.jsx";
-import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import RecordList from "../components/records/RecordList";
 import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
 import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
+import ShareDialog from "../components/dialogs/ShareDialog.jsx";
 import {
   moveToRecordList,
   deleteRecordFromLists,
@@ -26,6 +28,7 @@ export default function ListPage({ kind }) {
   // ({ collectionId, wantListId }, null until loaded)
   const { listIds } = useAuth();
   const [recordForCrate, setRecordForCrate] = useState(null); // record id while AddToCrateDialog is open
+  const [shareOpen, setShareOpen] = useState(false);
 
   const currentListId =
     kind === "wantlist" ? listIds?.wantListId : listIds?.collectionId;
@@ -51,20 +54,30 @@ export default function ListPage({ kind }) {
 
   return (
     <>
-      <TopBar title={titles[kind]} back />
+      <TopBar
+        title={titles[kind]}
+        back
+        action={
+          currentListId && (
+            <IconButton
+              aria-label={`Share ${titles[kind]}`}
+              onClick={() => setShareOpen(true)}
+            >
+              <ShareRoundedIcon />
+            </IconButton>
+          )
+        }
+      />
       <Stack spacing={2}>
-        {!currentListId ? (
-          <Typography color="text.secondary">Loading records...</Typography>
-        ) : (
-          <RecordList
-            listId={currentListId}
-            onAddToCollection={
-              kind === "wantlist" ? handleAddToCollection : undefined
-            }
-            onAddToCrate={kind === "collection" ? setRecordForCrate : undefined}
-            onDelete={handleDelete}
-          />
-        )}
+        {/* RecordList shows its own spinner until listIds (and so currentListId) are loaded */}
+        <RecordList
+          listId={currentListId}
+          onAddToCollection={
+            kind === "wantlist" ? handleAddToCollection : undefined
+          }
+          onAddToCrate={kind === "collection" ? setRecordForCrate : undefined}
+          onDelete={handleDelete}
+        />
         <AddToCrateDialog
           recordId={recordForCrate}
           onClose={() => setRecordForCrate(null)}
@@ -72,6 +85,11 @@ export default function ListPage({ kind }) {
             showToast(`Added to "${crate.get("list_name")}"`);
             setRecordForCrate(null);
           }}
+        />
+        <ShareDialog
+          listId={shareOpen ? currentListId : null}
+          listName={titles[kind]}
+          onClose={() => setShareOpen(false)}
         />
       </Stack>
     </>

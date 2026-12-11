@@ -1,8 +1,8 @@
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
-import OptionsMenu from "./OptionsMenu.jsx";
-import RecordCount from "./RecordCount.jsx";
+import OptionsMenu from "../OptionsMenu.jsx";
+import RecordCount from "../RecordCount.jsx";
 
 // Text style of the title per variant (sizes and layout: theme/components.js, MuiCard variants):
 // defaultLists: "My collection" / "Want list" (side by side)
@@ -13,36 +13,34 @@ const TITLE_VARIANT = {
 };
 
 // A tappable card for a list: title top-left, optional record count bottom-right.
+// subtitle: optional small text under the title, e.g. "Shared with anna, bob"
 // count: optional, nothing is shown until someone passes it in
 // menuItems: optional, adds a "⋮" menu (see OptionsMenu for the item shape)
-// sx: extra styles for the Card, e.g. { flex: 1 } to share a row
 export default function ListCard({
   variant = "crate",
   title,
+  subtitle,
   count,
   menuItems,
   onClick,
-  sx,
 }) {
-  const hasMenu = Boolean(menuItems?.length);
-
   return (
-    <Card variant={variant} sx={{ position: "relative", ...sx }}>
+    <Card variant={variant}>
       <CardActionArea onClick={onClick}>
-        {/* right padding keeps long titles clear of the ⋮ button */}
-        <Typography
-          variant={TITLE_VARIANT[variant]}
-          sx={{ pr: hasMenu ? 5 : 0 }}
-        >
+        <Typography variant={TITLE_VARIANT[variant]} className="ListCard-title">
           {title}
         </Typography>
+        {subtitle && (
+          <Typography variant="body2" color="text.secondary" className="ListCard-title">
+            {subtitle}
+          </Typography>
+        )}
         {count !== undefined && <RecordCount count={count} />}
       </CardActionArea>
 
       <OptionsMenu
         ariaLabel={`Options for ${title}`}
         items={menuItems}
-        sx={{ position: "absolute", top: 4, right: 4 }}
       />
     </Card>
   );

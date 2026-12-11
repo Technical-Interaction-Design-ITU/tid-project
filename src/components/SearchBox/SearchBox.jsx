@@ -15,8 +15,9 @@ import PrimaryButton from "../buttons/PrimaryButton.jsx";
 import { useAlbumSearch } from "../../hooks/useAlbumSearch.js";
 
 // Album autocomplete. Calls onSelect(album) with a searchAlbums result ({ id, artist, title, year, thumb, cover, ... }).
-export default function SearchBox({ onSelect }) {
-  const [q, setQ] = useState("");
+// initialQuery: optional text to start with (it is searched right away), e.g. from /add?q=...
+export default function SearchBox({ onSelect, initialQuery = "" }) {
+  const [q, setQ] = useState(initialQuery);
   const { results, error, loading: searching, tooShort, searchNow } = useAlbumSearch(q);
   function handleSubmit(e) {
     e.preventDefault();

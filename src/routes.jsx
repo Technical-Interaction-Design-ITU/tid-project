@@ -37,7 +37,15 @@ export default function AppRoutes() {
         path="/wantlist"
         element={requireUser(<ListPage key="wantlist" kind="wantlist" />)}
       />
-      <Route path="/crates/:listId" element={requireUser(<CratePage />)} />
+      <Route
+        path="/crates/:listId"
+        element={requireUser(<CratePage key="own" />)}
+      />
+      {/* a list someone shared with me (crate, collection or wantlist), view only */}
+      <Route
+        path="/shared/:listId"
+        element={requireUser(<CratePage key="shared" shared />)}
+      />
       <Route path="/add" element={requireUser(<AddRecord />)} />
       <Route path="/new-crate" element={requireUser(<NewCrate />)} />
       <Route path="/profile" element={requireUser(<Profile />)} />

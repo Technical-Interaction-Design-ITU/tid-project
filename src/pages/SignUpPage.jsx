@@ -38,7 +38,9 @@ function ErrorBubble({ message, children }) {
   );
 }
 
-export default function SignUpPage({ onAuthenticated }) {
+export default function SignUpPage() {
+  // signUp sets the user, and the routes then redirect to Home
+  const { signUp } = useAuth();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

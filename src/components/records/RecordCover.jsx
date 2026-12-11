@@ -11,33 +11,15 @@ function getCoverUrl(record) {
 }
 
 // Square album cover. Shows a placeholder disc when there is no cover,
-// or when the image fails to load.
-// size: width and height in px
-export default function RecordCover({ record, size = 88 }) {
+// or when the image fails to load. Styles: theme/components.js (.RecordCover).
+export default function RecordCover({ record }) {
   const url = getCoverUrl(record);
   // remembers which URL failed, so a record with a new cover tries again
   const [failedUrl, setFailedUrl] = useState(null);
 
-  const box = {
-    width: size,
-    height: size,
-    flexShrink: 0,
-    borderRadius: 0.5,
-  };
-
   if (!url || url === failedUrl) {
     return (
-      <Box
-        aria-hidden="true"
-        sx={{
-          ...box,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          bgcolor: "background.default",
-          color: "text.secondary",
-        }}
-      >
+      <Box aria-hidden="true" className="RecordCover RecordCover-placeholder">
         <AlbumRoundedIcon />
       </Box>
     );
@@ -52,7 +34,7 @@ export default function RecordCover({ record, size = 88 }) {
         console.error("Failed to load cover image:", url);
         setFailedUrl(url);
       }}
-      sx={{ ...box, objectFit: "cover" }}
+      className="RecordCover"
     />
   );
 }

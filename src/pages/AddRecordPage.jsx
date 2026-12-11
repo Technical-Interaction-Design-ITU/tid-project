@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
@@ -11,20 +11,50 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import SearchBox from "../components/SearchBox/SearchBox.jsx";
-import Record from "../components/records/Record.jsx";
+import RecordCard from "../components/RecordCard.jsx";
 import { useToast } from "../hooks/useToast.js";
-import { newRecord } from "../services/recordServices.js";
+import { newRecord, findInDefaultLists } from "../services/recordServices.js";
 import { getCollection, getWantList } from "../services/recordListServices.js";
 
 // it is a dialog = Full-screen overlay (above the bottom nav)
+// /add?q=... starts with that search (e.g. "Search for record" on a shared crate);
+// closing then goes back to where we came from instead of Home.
+// location.state.album: optional album (SearchBox result shape) to open the preview
+// for straight away
 export default function AddRecordPage() {
   const navigate = useNavigate();
-  const close = () => navigate("/");
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get("q") ?? "";
+  const close = () => (initialQuery ? navigate(-1) : navigate("/"));
   const showToast = useToast();
+  const location = useLocation();
 
-  const [selected, setSelected] = useState(null); // album chosen in the SearchBox
+  // album chosen in the SearchBox, or passed in to show right away
+  const [selected, setSelected] = useState(location.state?.album ?? null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
+  // where I already have the selected album: { id, where: "collection" | "want list" | null }
+  // (remembers which album it belongs to, so a new selection shows "checking" again)
+  const [owned, setOwned] = useState({ id: null, where: null });
+  const checking = selected !== null && owned.id !== selected.id;
+  const alreadyIn = selected && owned.id === selected.id ? owned.where : null;
+
+  // check if I already have the selected album, so it can't be added twice
+  useEffect(() => {
+    if (!selected) return;
+    let cancelled = false;
+    findInDefaultLists(selected.id)
+      .then((where) => {
+        if (!cancelled) setOwned({ id: selected.id, where });
+      })
+      .catch((err) => {
+        console.error(err);
+        if (!cancelled) setOwned({ id: selected.id, where: null }); // don't block adding
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected]);
 
   // SearchBox gives us { id, artist, title, year, thumb, cover, ... }
   function handleSelect(album) {
@@ -64,18 +94,17 @@ export default function AddRecordPage() {
   return (
     <Dialog fullScreen open onClose={close}>
       <Container>
-        <Stack spacing={3} sx={{ py: 3 }}>
+        <Stack spacing={3} className="DialogPage">
           <IconButton
             aria-label="Close"
             onClick={close}
-            sx={{ alignSelf: "flex-start" }}
           >
             <CloseRoundedIcon />
           </IconButton>
 
           <Typography variant="h1">Add record</Typography>
 
-          <SearchBox onSelect={handleSelect} />
+          <SearchBox onSelect={handleSelect} initialQuery={initialQuery} />
         </Stack>
       </Container>
 
@@ -84,7 +113,7 @@ export default function AddRecordPage() {
         {selected && (
           <>
             <DialogContent>
-              <Record
+              <RecordCard
                 component="div"
                 record={{
                   id: selected.id,
@@ -94,8 +123,13 @@ export default function AddRecordPage() {
                   cover: selected.cover,
                 }}
               />
+              {alreadyIn && (
+                <Alert severity="info" sx={{ mt: 2 }}>
+                  Already in your {alreadyIn}
+                </Alert>
+              )}
               {error && (
-                <Alert severity="error" sx={{ mt: 2 }}>
+                <Alert severity="error">
                   {error}
                 </Alert>
               )}
@@ -103,13 +137,13 @@ export default function AddRecordPage() {
             <DialogActions>
               <Button
                 variant="outlined"
-                disabled={saving}
+                disabled={saving || checking || Boolean(alreadyIn)}
                 onClick={() => addTo(getWantList, "want list")}
               >
                 Add to wantlist
               </Button>
               <Button
-                disabled={saving}
+                disabled={saving || checking || Boolean(alreadyIn)}
                 onClick={() => addTo(getCollection, "collection")}
               >
                 Add to collection

@@ -15,6 +15,8 @@ const listCard = (theme, size, countPosition) => ({
     justifyContent: "space-between",
   },
   "& .RecordCount": { alignSelf: COUNT_ALIGN[countPosition] },
+  // right padding keeps long titles clear of the ⋮ button
+  "&:has(.OptionsMenu) .ListCard-title": { paddingRight: theme.spacing(5) },
 });
 
 export default {
@@ -28,6 +30,39 @@ export default {
         gap: theme.spacing(0.5),
         color: theme.palette.text.secondary,
         "& svg": { fontSize: 20 },
+      },
+      // full-screen dialog pages (e.g. Add record): padded column, close button top-left
+      ".DialogPage": {
+        paddingBlock: theme.spacing(3),
+        "& > .MuiIconButton-root": { alignSelf: "flex-start" },
+      },
+      // <RecordCover>: square album cover, or the placeholder disc when there is none.
+      ".RecordCover": {
+        width: 88,
+        height: 88,
+        flexShrink: 0,
+        objectFit: "cover",
+        borderRadius: theme.shape.borderRadius / 2,
+      },
+      ".RecordCover-placeholder": {
+        display: "grid",
+        placeItems: "center",
+        backgroundColor: theme.palette.background.default,
+        color: theme.palette.text.secondary,
+      },
+      // <RecordList>: records stacked in a plain list, spinner centred while loading.
+      ".RecordList": {
+        listStyle: "none",
+        margin: 0,
+        padding: 0,
+        display: "flex",
+        flexDirection: "column",
+        gap: theme.spacing(1.5),
+      },
+      ".RecordList-loading": {
+        display: "flex",
+        justifyContent: "center",
+        paddingBlock: theme.spacing(4),
       },
     }),
   },
@@ -49,6 +84,7 @@ export default {
   MuiButton: {
     defaultProps: { variant: "contained", disableElevation: true },
     styleOverrides: {
+      flexDirection: "column",
       root: { minHeight: 44, minWidth: 44, paddingInline: 20 },
     },
     variants: [
@@ -58,6 +94,27 @@ export default {
         style: {
           minHeight: 52,
           fontWeight: 700,
+        },
+      },
+      // <LabeledIconButton> (variant="labeledIcon"): icon with a short label underneath.
+      // Uses MUI's per-colour CSS variables, so color="secondary" / "error" just work.
+      {
+        props: { variant: "labeledIcon" },
+        style: {
+          flexShrink: 0,
+          flexDirection: "column",
+          // 44px tall (the touch minimum), so two stacked fit a record card's 88px cover
+          height: 44,
+          gap: 0,
+          width: 76,
+          paddingInline: 4,
+          paddingBlock: 2,
+          fontSize: "0.75rem",
+          "& svg": { fontSize: 20 },
+          lineHeight: 1.2,
+          textTransform: "none",
+          color: "var(--variant-textColor)",
+          backgroundColor: "var(--variant-textBg)",
         },
       },
       // <Button variant="dashed">: an "add something" slot with a dashed outline.
@@ -103,14 +160,22 @@ export default {
   MuiCard: {
     styleOverrides: {
       root: ({ theme }) => ({
+        position: "relative", // anchors the ⋮ button (.OptionsMenu)
         border: `1px solid ${theme.palette.divider}`,
+        // <OptionsMenu>: the ⋮ button in the top-right corner. Set here, not globally:
+        // MUI's button styles (position: relative) load later and would win over a global rule.
+        "& .OptionsMenu": { position: "absolute", top: 4, right: 4 },
       }),
     },
     variants: [
-      // <ListCard variant="defaultLists">: big card for "My collection" / "Want list".
+      // <ListCard variant="defaultLists">: big card for "My collection" / "Want list",
+      // side by side, each taking half the row.
       {
         props: { variant: "defaultLists" },
-        style: ({ theme }) => listCard(theme, { height: 120 }, "bottom-right"),
+        style: ({ theme }) => ({
+          flex: 1,
+          ...listCard(theme, { height: 120 }, "bottom-right"),
+        }),
       },
       // <ListCard variant="crate">: one crate in the crate list.
       {
@@ -125,20 +190,16 @@ export default {
           alignItems: "center",
           gap: theme.spacing(2),
           padding: theme.spacing(1.5),
-          // the cover image, or the placeholder when there is none
-          "& .RecordCard-cover": {
-            width: 88,
-            height: 88,
+          // title and artist
+          "& .RecordCard-text": { minWidth: 0, flex: 1 },
+          // action buttons with the ⋮ menu right next to them (no gap)
+          "& .RecordCard-actions": {
+            display: "flex",
+            alignItems: "center",
             flexShrink: 0,
-            objectFit: "cover",
-            borderRadius: theme.shape.borderRadius / 2,
           },
-          "& .RecordCard-placeholder": {
-            display: "grid",
-            placeItems: "center",
-            backgroundColor: theme.palette.background.default,
-            color: theme.palette.text.secondary,
-          },
+          // the ⋮ menu sits in the actions row, not in the card's corner
+          "& .OptionsMenu": { position: "static" },
         }),
       },
     ],
@@ -149,7 +210,10 @@ export default {
   MuiMenuItem: {
     styleOverrides: {
       root: ({ theme }) => ({
+        flexDirection: "column",
         minHeight: 44,
+        // destructive items in the ⋮ menu (OptionsMenu color "danger"): bright red text and icon
+        "&.OptionsMenu-danger": { color: theme.palette.danger.main },
         [theme.breakpoints.up("sm")]: { minHeight: 44 },
       }),
     },
@@ -195,9 +259,12 @@ export default {
         borderRadius: theme.shape.borderRadius,
         marginBlock: theme.spacing(0.5),
         // same hover as the crate cards (CardActionArea): faint white overlay, off on touch screens
-        transition: theme.transitions.create(["color", "padding-top", "background-color"], {
-          duration: theme.transitions.duration.short,
-        }),
+        transition: theme.transitions.create(
+          ["color", "padding-top", "background-color"],
+          {
+            duration: theme.transitions.duration.short,
+          },
+        ),
         "&:hover": {
           backgroundColor: theme.palette.action.hover,
           "@media (hover: none)": { backgroundColor: "transparent" },
@@ -212,4 +279,12 @@ export default {
     },
   },
 
+  // An error under the dialog's content gets some room above it.
+  MuiDialogContent: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        "& > * + .MuiAlert-root": { marginTop: theme.spacing(2) },
+      }),
+    },
+  },
 };
