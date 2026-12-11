@@ -1,5 +1,5 @@
 import Stack from "@mui/material/Stack";
-import TopBar from "../components/TopBar.jsx";
+import TopBar from "../components/navigation/TopBar.jsx";
 import HomeView from "../components/home/HomeView.jsx";
 import ConfirmDialog from "../components/dialogs/ConfirmDialog.jsx";
 import ShareDialog from "../components/dialogs/ShareDialog.jsx";

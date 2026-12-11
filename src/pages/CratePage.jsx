@@ -2,7 +2,7 @@ import Alert from "@mui/material/Alert";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
-import TopBar from "../components/TopBar.jsx";
+import TopBar from "../components/navigation/TopBar.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import RecordList from "../components/records/RecordList.jsx";

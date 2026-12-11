@@ -11,7 +11,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import SearchBox from "../components/SearchBox/SearchBox.jsx";
-import RecordCard from "../components/RecordCard.jsx";
+import RecordCard from "../components/records/RecordCard.jsx";
 import { useToast } from "../hooks/useToast.js";
 import { newRecord, findInDefaultLists } from "../services/recordServices.js";
 import { getCollection, getWantList } from "../services/recordListServices.js";

@@ -6,11 +6,11 @@ import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import RemoveCircleOutlineRoundedIcon from "@mui/icons-material/RemoveCircleOutlineRounded";
-import LabeledIconButton from "./buttons/LabeledIconButton.jsx";
-import OptionsMenu from "./OptionsMenu.jsx";
-import RecordCover from "./records/RecordCover.jsx";
+import LabeledIconButton from "../buttons/LabeledIconButton.jsx";
+import OptionsMenu from "../OptionsMenu.jsx";
+import RecordCover from "./RecordCover.jsx";
 
-// Look of the card: theme/components.js (MuiCard variant "record"). Cover: records/RecordCover.jsx.
+// Look of the card: theme/components.js (MuiCard variant "record"). Cover: RecordCover.jsx.
 // All actions are optional (none = no buttons, e.g. AddRecordPage preview). Delete sits in a "⋮" menu,
 // so it is harder to hit by accident; the rest are labeled buttons on the card.
 // onAddToCollection: Wantlist view, moves the record to the collection

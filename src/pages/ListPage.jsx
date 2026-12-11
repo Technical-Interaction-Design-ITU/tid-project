@@ -1,12 +1,12 @@
 import IconButton from "@mui/material/IconButton";
 import ShareRoundedIcon from "@mui/icons-material/ShareRounded";
 import Stack from "@mui/material/Stack";
-import TopBar from "../components/TopBar.jsx";
+import TopBar from "../components/navigation/TopBar.jsx";
 import { useState } from "react";
 import RecordList from "../components/records/RecordList";
 import { useAuth } from "../hooks/useAuth.js";
 import { useToast } from "../hooks/useToast.js";
-import AddToCrateDialog from "../components/crates/AddToCrateDialog.jsx";
+import AddToCrateDialog from "../components/dialogs/AddToCrateDialog.jsx";
 import ShareDialog from "../components/dialogs/ShareDialog.jsx";
 import {
   moveToRecordList,

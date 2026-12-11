@@ -1,6 +1,6 @@
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import TopBar from "../components/TopBar.jsx";
+import TopBar from "../components/navigation/TopBar.jsx";
 import Typography from "@mui/material/Typography";
 import { useAuth } from "../hooks/useAuth.js";
 
