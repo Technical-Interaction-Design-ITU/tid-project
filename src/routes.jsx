@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from "react-router";
 import HomePage from "./pages/HomePage.jsx";
 import AddRecord from "./pages/AddRecordPage.jsx";
 import Profile from "./pages/ProfilePage.jsx";
-import SearchTestPage from "./pages/SearchTestPage.jsx";
+import SearchPage from "./pages/SearchPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import SignUpPage from "./pages/SignUpPage.jsx";
 import NewCrate from "./pages/NewCrate.jsx";
@@ -49,7 +49,7 @@ export default function AppRoutes() {
       <Route path="/add" element={requireUser(<AddRecord />)} />
       <Route path="/new-crate" element={requireUser(<NewCrate />)} />
       <Route path="/profile" element={requireUser(<Profile />)} />
-      <Route path="/search-test" element={requireUser(<SearchTestPage />)} />
+      <Route path="/search-test" element={requireUser(<SearchPage />)} />
 
       <Route path="/auth" element={guestOnly(<AuthPage />)} />
       <Route path="/signup" element={guestOnly(<SignUpPage />)} />

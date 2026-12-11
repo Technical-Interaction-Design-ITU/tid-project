@@ -3,7 +3,7 @@ import SearchBox from '../components/SearchBox/SearchBox.jsx'
 import Parse from '../services/parse.js'
 
 // Test page: pick an album, then look up its better cover (MusicBrainz, Discogs fallback).
-export default function SearchTestPage() {
+export default function SearchPage() {
   const [album, setAlbum] = useState(null)
   const [cover, setCover] = useState(null)
 
